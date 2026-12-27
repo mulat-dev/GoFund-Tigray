@@ -18,6 +18,8 @@ import type {
   PaymentMethodIconKey,
 } from '../data/paymentMethods';
 import { formatMoney } from '../data/paymentMethods';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/translations';
 
 interface PaymentMethodsPanelProps {
   methods: PaymentMethodDefinition[];
@@ -63,6 +65,8 @@ export function PaymentMethodsPanel({
   coverFee,
   onToggleCoverFee,
 }: PaymentMethodsPanelProps) {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].paymentPanel;
   const [viewMode, setViewMode] = useState<'cards' | 'compare'>('cards');
   const isMonthlySelected = frequency === 'Monthly';
 
@@ -72,11 +76,10 @@ export function PaymentMethodsPanel({
       <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-body text-label-lg text-light-on-surface">
-            Choose a payment method
+            {t.heading}
           </span>
           <span className="font-body text-body-sm text-light-on-surface-variant">
-            Select your preferred method below to view estimated fees and
-            checkout steps.
+            {t.subheading}
           </span>
         </div>
 
@@ -96,7 +99,7 @@ export function PaymentMethodsPanel({
             }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Cards</span>
+            <span>{t.cards}</span>
           </button>
           <button
             type="button"
@@ -109,7 +112,7 @@ export function PaymentMethodsPanel({
             }`}
           >
             <Table2 className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Compare</span>
+            <span>{t.compare}</span>
           </button>
         </div>
       </div>
@@ -177,19 +180,19 @@ export function PaymentMethodsPanel({
             <thead>
               <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
                 <th className="py-2.5 px-3 font-body text-label-md text-light-on-surface">
-                  Method
+                  {t.colMethod}
                 </th>
                 <th className="py-2.5 px-3 font-body text-label-md text-light-on-surface">
-                  Recurring
+                  {t.colRecurring}
                 </th>
                 <th className="py-2.5 px-3 font-body text-label-md text-light-on-surface">
-                  Est. fee
+                  {t.colFee}
                 </th>
                 <th className="py-2.5 px-3 font-body text-label-md text-light-on-surface">
-                  Settlement
+                  {t.colSettlement}
                 </th>
                 <th className="py-2.5 px-3 font-body text-label-md text-light-on-surface">
-                  Stage
+                  {t.colStage}
                 </th>
               </tr>
             </thead>
@@ -216,7 +219,7 @@ export function PaymentMethodsPanel({
                       </button>
                     </td>
                     <td className="py-3 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
-                      {method.supportsRecurring ? 'Supported' : 'One-time'}
+                      {method.supportsRecurring ? t.supported : t.oneTime}
                     </td>
                     <td className="py-3 px-3 font-body text-body-sm text-light-on-surface tabular-nums whitespace-nowrap">
                       {method.feeLabel}
@@ -247,7 +250,7 @@ export function PaymentMethodsPanel({
                 {selectedMethod.name}
               </h3>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                {selectedMethod.providerType} · Settlement:{' '}
+                {selectedMethod.providerType} · {t.settlement}:{' '}
                 {selectedMethod.settlementWindow}
               </p>
             </div>
@@ -275,7 +278,7 @@ export function PaymentMethodsPanel({
         <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-md flex flex-col gap-gutter-sm">
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
             <span className="font-body text-label-lg text-light-on-surface">
-              Estimated fee breakdown
+              {t.feeTitle}
             </span>
             <span className="font-body text-label-md text-light-on-surface-variant">
               {selectedMethod.feeLabel}
@@ -287,7 +290,7 @@ export function PaymentMethodsPanel({
               <dl className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/70">
                 <div className="flex flex-col">
                   <dt className="font-body text-body-sm text-light-on-surface-variant">
-                    Example gift
+                    {t.exampleGift}
                   </dt>
                   <dd className="font-body text-title-md text-light-on-surface tabular-nums">
                     {formatMoney(feeEstimate.baseAmount, currency)}
@@ -295,7 +298,7 @@ export function PaymentMethodsPanel({
                 </div>
                 <div className="flex flex-col">
                   <dt className="font-body text-body-sm text-light-on-surface-variant">
-                    Est. processing fee
+                    {t.estFee}
                   </dt>
                   <dd className="font-body text-title-md text-light-secondary tabular-nums">
                     {formatMoney(feeEstimate.estimatedFee, currency)}
@@ -303,7 +306,7 @@ export function PaymentMethodsPanel({
                 </div>
                 <div className="flex flex-col">
                   <dt className="font-body text-body-sm text-light-on-surface-variant">
-                    Est. net to partner
+                    {t.estNet}
                   </dt>
                   <dd className="font-body text-title-md text-wine tabular-nums">
                     {formatMoney(feeEstimate.netToPartner, currency)}
@@ -319,11 +322,11 @@ export function PaymentMethodsPanel({
                   className="mt-1 rounded-sm border-light-outline-variant text-wine focus:ring-wine cursor-pointer"
                 />
                 <span className="font-body text-body-sm text-light-on-surface">
-                  Cover estimated processing fee (+
+                  {t.coverFeePrefix}
                   <span className="tabular-nums font-medium">
                     {formatMoney(feeEstimate.estimatedFee, currency)}
                   </span>
-                  ) so 100% of your gift supports families in Tigray
+                  {t.coverFeeSuffix}
                 </span>
               </label>
             </>
@@ -338,7 +341,7 @@ export function PaymentMethodsPanel({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md pt-gutter-xs">
           <div className="flex flex-col gap-gutter-xs">
             <h4 className="font-body text-label-lg text-light-on-surface">
-              How it works
+              {t.howItWorks}
             </h4>
             <ol className="flex flex-col gap-1.5 list-decimal pl-5 font-body text-body-sm text-light-on-surface-variant">
               {selectedMethod.checkoutSteps.map((step) => (
@@ -349,7 +352,7 @@ export function PaymentMethodsPanel({
 
           <div className="flex flex-col gap-gutter-xs">
             <h4 className="font-body text-label-lg text-light-on-surface">
-              Donor safeguards
+              {t.safeguards}
             </h4>
             <ul className="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
               {selectedMethod.requiredSafeguards.map((item) => (
@@ -370,10 +373,7 @@ export function PaymentMethodsPanel({
             className="w-4 h-4 text-wine shrink-0"
             aria-hidden="true"
           />
-          <span>
-            Encrypted hosted checkout via Stripe (International) and Chapa
-            (Ethiopia · ETB).
-          </span>
+          <span>{t.footerNote}</span>
         </p>
       </div>
     </div>

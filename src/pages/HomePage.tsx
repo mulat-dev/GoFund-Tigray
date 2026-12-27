@@ -12,12 +12,16 @@ import {
 } from 'lucide-react';
 import { DESIGN_IMAGES, type NavigateFn } from '../types';
 import { ResilientImage } from '../components/ResilientImage';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/translations';
 
 interface HomePageProps {
   onNavigate: NavigateFn;
 }
 
 export function HomePage({ onNavigate }: HomePageProps) {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].home;
 
   return (
     <div>
@@ -37,18 +41,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="relative z-10 w-full max-w-[1160px] mx-auto px-gutter-md md:px-page-margin py-section">
           <div className="max-w-2xl flex flex-col items-start gap-gutter-lg">
             <span className="font-label text-label-sm uppercase text-gold-light">
-              A community of care
+              {t.eyebrow}
             </span>
 
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
-              Together, We Can
+              {t.titleLine1}
               <br />
-              <em className="not-italic text-gold-light">Feed Tigray.</em>
+              <em className="not-italic text-gold-light">{t.titleLine2}</em>
             </h1>
 
             <p className="font-body text-body-lg text-light-inverse-on-surface max-w-prose text-pretty">
-              Connecting people who want to help with accountable humanitarian
-              partners working alongside communities facing food insecurity.
+              {t.subtitle}
             </p>
 
             <div className="flex flex-wrap items-center gap-gutter-lg pt-gutter-xs">
@@ -58,7 +61,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 className="inline-flex items-center justify-center gap-gutter-sm bg-gold hover:bg-gold-light text-ink-dark rounded-sm px-gutter-lg py-3.5 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold cursor-pointer"
               >
                 <span className="font-body text-label-lg whitespace-nowrap">
-                  Donate now
+                  {t.primaryCta}
                 </span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
@@ -68,7 +71,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 onClick={() => onNavigate('campaigns')}
                 className="font-body text-label-lg text-light-on-primary hover:text-gold-light transition-colors duration-state-change underline-offset-4 hover:underline cursor-pointer"
               >
-                View active appeals
+                {t.secondaryCta}
               </button>
             </div>
 
@@ -78,7 +81,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 aria-hidden="true"
               />
               <span className="font-body text-body-sm text-light-inverse-on-surface">
-                Building a trusted path from generosity to meaningful support
+                {t.trustLine}
               </span>
             </div>
           </div>
@@ -95,7 +98,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="flex items-center gap-gutter-sm text-light-on-surface">
               <Heart className="w-4 h-4 text-wine shrink-0" aria-hidden="true" />
               <span className="font-label text-label-md text-light-on-surface">
-                People first
+                {t.stripPeople}
               </span>
             </div>
             <div className="flex items-center gap-gutter-sm text-light-on-surface">
@@ -104,7 +107,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 aria-hidden="true"
               />
               <span className="font-label text-label-md text-light-on-surface">
-                Accountable partnerships
+                {t.stripPartners}
               </span>
             </div>
             <div className="flex items-center gap-gutter-sm text-light-on-surface">
@@ -113,7 +116,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 aria-hidden="true"
               />
               <span className="font-label text-label-md text-light-on-surface">
-                Transparent reporting
+                {t.stripReporting}
               </span>
             </div>
             <div className="flex items-center gap-gutter-sm text-light-on-surface">
@@ -122,7 +125,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 aria-hidden="true"
               />
               <span className="font-label text-label-md text-light-on-surface">
-                Community dignity
+                {t.stripDignity}
               </span>
             </div>
           </div>
@@ -134,15 +137,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
           <div className="max-w-2xl flex flex-col gap-gutter-md">
             <span className="font-label text-label-sm uppercase text-wine">
-              Why this matters
+              {t.whyEyebrow}
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-              Solidarity should lead to meaningful support.
+              {t.whyTitle}
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
-              Food insecurity affects families in complex ways. Our aim is to
-              help supporters contribute through trusted organizations, with
-              clear information about how assistance is delivered.
+              {t.whySubtitle}
             </p>
           </div>
 
@@ -153,13 +154,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
               <header className="flex flex-col gap-gutter-xs">
                 <h3 className="font-headline text-headline-sm text-light-on-surface">
-                  Food assistance
+                  {t.cardFoodTitle}
                 </h3>
               </header>
               <div>
                 <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                  Support carefully verified food and essential-needs programmes
-                  delivered by qualified partners.
+                  {t.cardFoodDesc}
                 </p>
               </div>
             </article>
@@ -170,13 +170,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
               <header className="flex flex-col gap-gutter-xs">
                 <h3 className="font-headline text-headline-sm text-light-on-surface">
-                  Community partnership
+                  {t.cardCommunityTitle}
                 </h3>
               </header>
               <div>
                 <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                  Work with organizations that understand local needs and
-                  respect the dignity of the people they serve.
+                  {t.cardCommunityDesc}
                 </p>
               </div>
             </article>
@@ -187,13 +186,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
               <header className="flex flex-col gap-gutter-xs">
                 <h3 className="font-headline text-headline-sm text-light-on-surface">
-                  Open accountability
+                  {t.cardOpenTitle}
                 </h3>
               </header>
               <div>
                 <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                  Publish understandable updates about funds received, programme
-                  costs and verified results.
+                  {t.cardOpenDesc}
                 </p>
               </div>
             </article>
@@ -217,27 +215,23 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="flex items-center px-gutter-lg md:px-section py-section">
           <div className="max-w-lg flex flex-col items-start gap-gutter-md">
             <span className="font-label text-label-sm uppercase text-wine">
-              A careful approach
+              {t.splitEyebrow}
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-              Trust is part of the help.
+              {t.splitTitle}
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              GoFund Tigray connects urgent community solidarity directly with
-              accountable humanitarian partners delivering staple food and
-              essentials across Tigray.
+              {t.splitP1}
             </p>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Every contribution is directed through verified hosted payment
-              channels with transparent fee breakdowns, partner receipts, and
-              public reporting.
+              {t.splitP2}
             </p>
             <button
               type="button"
               onClick={() => onNavigate('transparency')}
               className="pt-gutter-xs inline-flex items-center gap-gutter-sm font-body text-label-lg text-wine hover:text-wine-dark transition-colors duration-state-change cursor-pointer"
             >
-              <span>How accountability works</span>
+              <span>{t.splitLink}</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </button>
           </div>
@@ -252,14 +246,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
           <div className="max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-md">
             <span className="font-label text-label-sm uppercase text-wine">
-              Ways to take part
+              {t.waysEyebrow}
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-              There is more than one way to help.
+              {t.waysTitle}
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
-              Whether you are in Ethiopia or abroad, you can help build a
-              responsible response.
+              {t.waysSubtitle}
             </p>
           </div>
 
@@ -271,13 +264,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
                 <header>
                   <h3 className="font-headline text-headline-sm text-light-on-surface">
-                    Support a campaign
+                    {t.way1Title}
                   </h3>
                 </header>
                 <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                  Contribute securely from anywhere in the world via global
-                  cards, Apple Pay, Google Pay, Telebirr, or local banks in
-                  Ethiopia.
+                  {t.way1Desc}
                 </p>
               </div>
               <footer className="pt-gutter-xs">
@@ -286,7 +277,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   onClick={() => onNavigate('donate')}
                   className="inline-flex items-center gap-gutter-sm text-wine hover:text-wine-dark font-body text-label-lg transition-colors duration-state-change cursor-pointer"
                 >
-                  <span>Donate now</span>
+                  <span>{t.way1Cta}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </button>
               </footer>
@@ -299,12 +290,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
                 <header>
                   <h3 className="font-headline text-headline-sm text-light-on-surface">
-                    Volunteer your skills
+                    {t.way2Title}
                   </h3>
                 </header>
                 <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                  Contribute time, professional skills or community connections
-                  to the initiative.
+                  {t.way2Desc}
                 </p>
               </div>
               <footer className="pt-gutter-xs">
@@ -313,7 +303,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   onClick={() => onNavigate('volunteer')}
                   className="inline-flex items-center gap-gutter-sm text-wine hover:text-wine-dark font-body text-label-lg transition-colors duration-state-change cursor-pointer"
                 >
-                  <span>Become a volunteer</span>
+                  <span>{t.way2Cta}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </button>
               </footer>
@@ -326,12 +316,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
                 <header>
                   <h3 className="font-headline text-headline-sm text-light-on-surface">
-                    Start a fundraiser
+                    {t.way3Title}
                   </h3>
                 </header>
                 <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                  Help raise awareness and organize a community-led fundraising
-                  effort with appropriate approvals.
+                  {t.way3Desc}
                 </p>
               </div>
               <footer className="pt-gutter-xs">
@@ -340,7 +329,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   onClick={() => onNavigate('fundraise')}
                   className="inline-flex items-center gap-gutter-sm text-wine hover:text-wine-dark font-body text-label-lg transition-colors duration-state-change cursor-pointer"
                 >
-                  <span>Fundraising information</span>
+                  <span>{t.way3Cta}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </button>
               </footer>
@@ -354,14 +343,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
           <div className="max-w-xl flex flex-col gap-gutter-sm">
             <span className="font-label text-label-sm uppercase text-gold-light">
-              Be part of the effort
+              {t.ctaEyebrow}
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance">
-              Compassion grows when we act together.
+              {t.ctaTitle}
             </h2>
             <p className="font-body text-body-md text-light-on-primary-container text-pretty">
-              Help us build a transparent and responsible way to support
-              communities.
+              {t.ctaSubtitle}
             </p>
           </div>
 
@@ -371,7 +359,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             className="inline-flex items-center justify-center gap-gutter-sm bg-cream hover:bg-sand text-wine rounded-sm px-gutter-lg py-3.5 shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream cursor-pointer"
           >
             <span className="font-body text-label-lg whitespace-nowrap">
-              Connect with us
+              {t.ctaButton}
             </span>
             <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>

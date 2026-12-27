@@ -1,41 +1,12 @@
 import { useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
-
-interface FaqItem {
-  question: string;
-  answer: string;
-}
-
-const FAQ_ITEMS: FaqItem[] = [
-  {
-    question: 'How does GoFund Tigray operate?',
-    answer:
-      'GoFund Tigray connects urgent global and local solidarity directly with accountable humanitarian delivery partners working alongside households facing food insecurity in Tigray.',
-  },
-  {
-    question: 'How can I donate?',
-    answer:
-      'Supporters worldwide can give via Visa and Mastercard in USD through Chapa (or USD, GBP, EUR, CAD, Apple Pay, and Google Pay via Stripe). Supporters in Ethiopia can give in ETB via Telebirr, CBE Birr, M-Pesa, and local banks through Chapa.',
-  },
-  {
-    question: 'Is my payment information safe?',
-    answer:
-      'Yes. Card numbers, bank details, and mobile wallet PINs are never entered on this site. All contributions are completed directly on encrypted Stripe or Chapa hosted checkout pages.',
-  },
-  {
-    question: 'How do you show where donations go?',
-    answer:
-      'We publish reconciled financial reports, payment processing fees, partner transfers, programme expenditure, and verified distribution updates using safe household aggregation.',
-  },
-  {
-    question: 'Who distributes the food assistance?',
-    answer:
-      'Verified humanitarian organizations and local implementing partners with established grain procurement and community distribution networks deliver assistance directly.',
-  },
-];
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/translations';
 
 export function FaqsPage() {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].faqs;
   const [openIndices, setOpenIndices] = useState<Set<number>>(
     () => new Set([0])
   );
@@ -55,19 +26,19 @@ export function FaqsPage() {
   return (
     <div>
       <PageHero
-        eyebrow="Frequently asked questions"
-        title="Clear answers build trust."
-        description="Everything you need to know about donating safely and how support reaches families in Tigray."
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
       />
 
       <section className="py-section md:py-section-lg bg-light-surface">
         <div className="max-w-[820px] mx-auto px-gutter-md md:px-page-margin flex flex-col">
-          {FAQ_ITEMS.map((item, idx) => {
+          {t.items.map((item, idx) => {
             const isOpen = openIndices.has(idx);
             const panelId = `faq-panel-${idx}`;
             return (
               <div
-                key={item.question}
+                key={idx}
                 className="border-b border-light-outline-variant py-gutter-lg"
               >
                 <button

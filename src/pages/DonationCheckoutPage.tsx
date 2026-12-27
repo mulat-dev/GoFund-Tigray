@@ -17,6 +17,8 @@ import type { LivePaymentConfig, ProviderMode } from '../hooks/usePaymentConfig'
 import { PageHero } from '../components/PageHero';
 import { PaymentMethodsPanel } from '../components/PaymentMethodsPanel';
 import { CheckoutWalkthroughModal } from '../components/CheckoutWalkthroughModal';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/translations';
 import {
   REGION_CURRENCIES,
   REGION_PRESETS,
@@ -116,25 +118,22 @@ function parseReturnBannerFromHash(): ReturnBannerState | null {
   return { status: payment, provider };
 }
 
-function formatModeLabel(mode: ProviderMode): string {
-  if (mode === 'live') return 'Live';
-  if (mode === 'test') return 'Test mode';
+function formatModeLabel(
+  mode: ProviderMode,
+  labels: { modeLive: string; modeTest: string }
+): string {
+  if (mode === 'live') return labels.modeLive;
+  if (mode === 'test') return labels.modeTest;
   return 'Not configured';
 }
-
-const SAFEGUARD_ITEMS = [
-  'Verified legal recipient',
-  'Written partner agreement',
-  'Approved payment provider',
-  'Clear fees and settlement information',
-  'Public financial reporting',
-];
 
 export function DonationCheckoutPage({
   onNavigate,
   paymentConfig = FALLBACK_CONFIG,
   configLoading = false,
 }: DonationCheckoutPageProps) {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].donate;
   const [region, setRegion] = useState<DonorRegion>('international');
   const [frequency, setFrequency] = useState<ContributionFrequency>('One-time');
   const [currency, setCurrency] = useState('USD');
@@ -329,22 +328,21 @@ export function DonationCheckoutPage({
   };
 
   const heroBadgeLabel = anyLive
-    ? 'Live hosted checkout active'
+    ? t.badgeLive
     : anyTest
-      ? 'Test mode · No real charges'
-      : 'Urgent Relief Appeal · Direct Support';
+      ? t.badgeTest
+      : t.badgeReady;
 
-  const heroDescription =
-    'Support families directly through encrypted hosted checkout — Visa, Mastercard, Apple Pay, and Google Pay internationally, or Telebirr, CBE Birr, M-Pesa, and local banks in Ethiopia.';
+  const heroDescription = t.subtitle;
 
   return (
     <div>
       <PageHero
-        backLabel="Back to Campaign Detail"
+        backLabel={t.backLabel}
         onBack={() => onNavigate('campaign-detail')}
-        eyebrow="Donate to Tigray"
+        eyebrow={t.eyebrow}
         badgeLabel={heroBadgeLabel}
-        title="Your generosity reaches families who need it now."
+        title={t.title}
         description={heroDescription}
       />
 
@@ -376,20 +374,20 @@ export function DonationCheckoutPage({
                   <div className="flex flex-col gap-gutter-xs">
                     <h2 className="font-body text-title-md text-light-on-surface">
                       {returnBanner.status === 'success'
-                        ? `Returned from ${returnBanner.provider === 'chapa' ? 'Chapa' : 'Stripe'} checkout`
-                        : 'Checkout cancelled'}
+                        ? t.returnSuccessTitle(returnBanner.provider)
+                        : t.returnCancelledTitle}
                     </h2>
                     <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
                       {returnBanner.status === 'success'
-                        ? 'Thank you for standing with families in Tigray. Final payment confirmation and receipt verification are completed securely on our server via webhook.'
-                        : 'No charge was initiated. You can adjust the amount or choose another payment method whenever you are ready.'}
+                        ? t.returnSuccessDesc
+                        : t.returnCancelledDesc}
                     </p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={dismissReturnBanner}
-                  aria-label="Dismiss status message"
+                  aria-label={t.dismissLabel}
                   className="p-1 text-light-on-surface-variant hover:text-wine cursor-pointer"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
@@ -409,12 +407,10 @@ export function DonationCheckoutPage({
                 />
                 <div className="flex flex-col gap-gutter-xs">
                   <h2 className="font-body text-title-md text-light-on-surface">
-                    Test mode active
+                    {t.testTitle}
                   </h2>
                   <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                    At least one payment gateway is using a test key. Test
-                    sessions verify the real checkout flow without charging real
-                    money.
+                    {t.testDesc}
                   </p>
                 </div>
               </div>
@@ -423,19 +419,17 @@ export function DonationCheckoutPage({
             <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
               <div className="flex flex-col gap-gutter-xs">
                 <h2 className="font-headline text-headline-md text-light-on-surface">
-                  Make a contribution
+                  {t.formTitle}
                 </h2>
                 <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                  Choose your region, amount, and payment method. Contributions
-                  are completed safely on encrypted Stripe or Chapa hosted
-                  checkout pages.
+                  {t.formDesc}
                 </p>
               </div>
 
               {/* Region Selection */}
               <div className="flex flex-col gap-gutter-sm">
                 <span className="font-body text-label-lg text-light-on-surface">
-                  Where are you donating from?
+                  {t.regionLabel}
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
                   <button
@@ -449,7 +443,7 @@ export function DonationCheckoutPage({
                     }`}
                   >
                     <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>International</span>
+                    <span>{t.regionIntl}</span>
                   </button>
                   <button
                     type="button"
@@ -462,7 +456,7 @@ export function DonationCheckoutPage({
                     }`}
                   >
                     <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Ethiopia</span>
+                    <span>{t.regionLocal}</span>
                   </button>
                 </div>
               </div>
@@ -470,7 +464,7 @@ export function DonationCheckoutPage({
               {/* Contribution Frequency */}
               <div className="flex flex-col gap-gutter-sm">
                 <span className="font-body text-label-lg text-light-on-surface">
-                  Contribution frequency
+                  {t.freqLabel}
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
                   <button
@@ -487,7 +481,7 @@ export function DonationCheckoutPage({
                         : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low'
                     }`}
                   >
-                    <span>One-time</span>
+                    <span>{t.freqOneTime}</span>
                   </button>
                   <button
                     type="button"
@@ -503,7 +497,7 @@ export function DonationCheckoutPage({
                         : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low'
                     }`}
                   >
-                    <span>Monthly</span>
+                    <span>{t.freqMonthly}</span>
                   </button>
                 </div>
               </div>
@@ -515,7 +509,7 @@ export function DonationCheckoutPage({
                     htmlFor="currency-select"
                     className="font-body text-label-lg text-light-on-surface"
                   >
-                    Currency
+                    {t.currencyLabel}
                   </label>
                   <select
                     id="currency-select"
@@ -540,7 +534,7 @@ export function DonationCheckoutPage({
                     htmlFor="custom-amount"
                     className="font-body text-label-lg text-light-on-surface"
                   >
-                    Or enter another amount
+                    {t.amountLabel}
                   </label>
                   <input
                     id="custom-amount"
@@ -560,7 +554,7 @@ export function DonationCheckoutPage({
               {/* Preset Amounts */}
               <div className="flex flex-col gap-gutter-sm">
                 <span className="font-body text-label-lg text-light-on-surface">
-                  Example amount
+                  {t.presetLabel}
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
                   {presets.map((val) => {
@@ -611,11 +605,10 @@ export function DonationCheckoutPage({
                 <div className="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
                   <div className="flex flex-col gap-gutter-xs">
                     <span className="font-body text-label-lg text-light-on-surface">
-                      Receipt details for Chapa
+                      {t.receiptTitle}
                     </span>
                     <p className="font-body text-body-sm text-light-on-surface-variant">
-                      Required by Chapa to issue your payment receipt. No phone
-                      PIN, card number, or bank account is requested here.
+                      {t.receiptDesc}
                     </p>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
@@ -624,7 +617,7 @@ export function DonationCheckoutPage({
                         htmlFor="chapa-first-name"
                         className="font-body text-label-md text-light-on-surface"
                       >
-                        First name
+                        {t.firstNameLabel}
                       </label>
                       <input
                         id="chapa-first-name"
@@ -641,7 +634,7 @@ export function DonationCheckoutPage({
                         htmlFor="chapa-last-name"
                         className="font-body text-label-md text-light-on-surface"
                       >
-                        Last name (optional)
+                        {t.lastNameLabel}
                       </label>
                       <input
                         id="chapa-last-name"
@@ -659,7 +652,7 @@ export function DonationCheckoutPage({
                       htmlFor="chapa-email"
                       className="font-body text-label-md text-light-on-surface"
                     >
-                      Email address
+                      {t.emailLabel}
                     </label>
                     <input
                       id="chapa-email"
@@ -678,20 +671,18 @@ export function DonationCheckoutPage({
               <div className="pt-gutter-xs flex flex-col gap-gutter-sm border-t border-light-outline-variant">
                 <div className="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm">
                   <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Selected contribution
+                    {t.selectedLabel}
                   </span>
                   <span className="font-body text-label-lg text-wine tabular-nums text-right">
                     {formatMoney(feeEstimate.totalCharge, currency)} ·{' '}
-                    {frequency} · {selectedMethod.shortName}
+                    {frequency === 'One-time' ? t.freqOneTime : t.freqMonthly} ·{' '}
+                    {selectedMethod.shortName}
                   </span>
                 </div>
 
                 {feeEstimate.hasVariableFee && feeEstimate.baseAmount > 0 && (
                   <div className="flex flex-wrap items-center justify-between gap-gutter-sm text-body-sm font-body text-light-on-surface-variant">
-                    <span>
-                      Est. net reaching partner (
-                      {coverFee ? 'fee covered' : 'after est. fee'})
-                    </span>
+                    <span>{coverFee ? t.netLabelCovered : t.netLabelAfter}</span>
                     <span className="tabular-nums text-light-on-surface">
                       {formatMoney(feeEstimate.netToPartner, currency)}
                     </span>
@@ -707,11 +698,7 @@ export function DonationCheckoutPage({
                       className="w-4 h-4 text-light-secondary shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
-                    <span>
-                      Chapa hosted checkout supports one-time ETB and USD
-                      contributions. Switch frequency to{' '}
-                      <strong>One-time</strong> to continue.
-                    </span>
+                    <span>{t.chapaOneTimeNote}</span>
                   </div>
                 )}
 
@@ -740,13 +727,15 @@ export function DonationCheckoutPage({
                       />
                       <div className="flex flex-col gap-gutter-xs">
                         <span className="font-body text-label-lg text-light-on-surface">
-                          Secure {handoff.provider === 'chapa' ? 'Chapa' : 'Stripe'}{' '}
-                          checkout ready ({formatModeLabel(handoff.mode)})
+                          {t.handoffTitle(
+                            handoff.provider,
+                            formatModeLabel(handoff.mode, t)
+                          )}
                         </span>
                         <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                          Total: {formatMoney(handoff.totalAmount, handoff.currency)}.
-                          Complete payment on the provider&apos;s verified hosted
-                          page.
+                          {t.handoffDesc(
+                            formatMoney(handoff.totalAmount, handoff.currency)
+                          )}
                         </span>
                       </div>
                     </div>
@@ -756,11 +745,7 @@ export function DonationCheckoutPage({
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-gutter-sm bg-wine hover:bg-wine-dark text-light-on-primary rounded-sm px-gutter-md py-3 font-body text-label-lg transition-colors duration-state-change self-start"
                     >
-                      <span>
-                        Open secure{' '}
-                        {handoff.provider === 'chapa' ? 'Chapa' : 'Stripe'}{' '}
-                        checkout
-                      </span>
+                      <span>{t.handoffOpen(handoff.provider)}</span>
                       <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
                     </a>
                   </div>
@@ -781,16 +766,16 @@ export function DonationCheckoutPage({
                             aria-hidden="true"
                           />
                           <span className="font-body text-label-lg whitespace-nowrap">
-                            Preparing checkout…
+                            {t.preparingBtn}
                           </span>
                         </>
                       ) : (
                         <>
                           <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span className="font-body text-label-lg whitespace-nowrap">
-                            Continue to{' '}
-                            {activeGateway === 'chapa' ? 'Chapa' : 'Stripe'}{' '}
-                            checkout
+                            {activeGateway === 'chapa'
+                              ? t.continueChapa
+                              : t.continueStripe}
                           </span>
                         </>
                       )}
@@ -804,10 +789,10 @@ export function DonationCheckoutPage({
                       <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span className="font-body text-label-lg whitespace-nowrap">
                         {activeGateway === 'chapa'
-                          ? 'Connect Chapa to activate'
+                          ? t.connectChapa
                           : activeGateway === 'stripe'
-                            ? 'Connect Stripe to activate'
-                            : 'Select Stripe or Chapa method'}
+                            ? t.connectStripe
+                            : t.selectMethod}
                       </span>
                     </button>
                   )}
@@ -819,21 +804,21 @@ export function DonationCheckoutPage({
                   >
                     <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span className="font-body text-label-lg whitespace-nowrap">
-                      View checkout steps
+                      {t.viewSteps}
                     </span>
                   </button>
                 </div>
 
                 <p className="font-body text-body-sm text-light-on-surface-variant text-center">
                   {canStartLiveCheckout
-                    ? 'Payment details are entered only on the encrypted hosted checkout page. No card numbers or wallet PINs are collected here.'
+                    ? t.safeNoteActive
                     : activeGateway === 'chapa'
                       ? currency === 'USD'
-                        ? 'Add CHAPA_SECRET_KEY in Settings → Secrets to activate international USD card donations (Visa / Mastercard) alongside Ethiopian ETB payments.'
-                        : 'Add CHAPA_SECRET_KEY in Settings → Secrets to activate Telebirr, CBE Birr, M-Pesa, and local bank checkout in ETB.'
+                        ? t.safeNoteChapaUsd
+                        : t.safeNoteChapaEtb
                       : activeGateway === 'stripe'
-                        ? 'Add STRIPE_SECRET_KEY in Settings → Secrets to activate GBP, EUR, CAD, Apple Pay, and Google Pay checkout.'
-                        : 'Select Visa/Mastercard, Apple Pay/Google Pay, Telebirr, or Local Payment Gateway for instant hosted checkout.'}
+                        ? t.safeNoteStripe
+                        : t.safeNoteOther}
                 </p>
               </div>
             </div>
@@ -846,16 +831,15 @@ export function DonationCheckoutPage({
           >
             <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-lg flex flex-col gap-gutter-sm">
               <span className="font-label text-label-sm uppercase text-wine">
-                Selected campaign
+                {t.campaignCardEyebrow}
               </span>
               <h3 className="font-headline text-headline-sm text-light-on-surface text-balance">
-                Household Grain &amp; Essential Food Support for Adigrat
-                Communities
+                {t.campaignCardTitle}
               </h3>
               <div className="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Selected method
+                    {t.campaignMethod}
                   </span>
                   <span className="font-body text-label-md text-light-on-surface text-right">
                     {selectedMethod.name}
@@ -863,7 +847,7 @@ export function DonationCheckoutPage({
                 </div>
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Provider channel
+                    {t.campaignChannel}
                   </span>
                   <span className="font-body text-label-md text-light-secondary">
                     {selectedMethod.readinessStatus}
@@ -871,10 +855,10 @@ export function DonationCheckoutPage({
                 </div>
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Campaign status
+                    {t.campaignStatus}
                   </span>
                   <span className="font-body text-label-md text-wine">
-                    Urgent relief appeal
+                    {t.campaignStatusVal}
                   </span>
                 </div>
               </div>
@@ -882,12 +866,12 @@ export function DonationCheckoutPage({
 
             <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-lg flex flex-col gap-gutter-sm">
               <span className="font-label text-label-sm uppercase text-wine">
-                Live gateway readiness
+                {t.readinessEyebrow}
               </span>
               <div className="flex flex-col gap-gutter-xs pt-gutter-xs">
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Chapa (ETB + USD Cards)
+                    {t.readinessChapa}
                   </span>
                   <span
                     className={`font-body text-label-md ${
@@ -899,15 +883,15 @@ export function DonationCheckoutPage({
                     }`}
                   >
                     {configLoading
-                      ? 'Checking…'
+                      ? t.modeChecking
                       : paymentConfig.chapa.configured
-                        ? formatModeLabel(paymentConfig.chapa.mode)
-                        : 'Awaiting CHAPA_SECRET_KEY'}
+                        ? formatModeLabel(paymentConfig.chapa.mode, t)
+                        : t.modeAwaitingChapa}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Stripe (Optional · GBP/EUR/CAD)
+                    {t.readinessStripe}
                   </span>
                   <span
                     className={`font-body text-label-md ${
@@ -919,30 +903,28 @@ export function DonationCheckoutPage({
                     }`}
                   >
                     {configLoading
-                      ? 'Checking…'
+                      ? t.modeChecking
                       : paymentConfig.stripe.configured
-                        ? formatModeLabel(paymentConfig.stripe.mode)
-                        : 'Optional'}
+                        ? formatModeLabel(paymentConfig.stripe.mode, t)
+                        : t.modeOptional}
                   </span>
                 </div>
               </div>
               <p className="font-body text-body-sm text-light-on-surface-variant pt-gutter-xs border-t border-light-outline-variant text-pretty">
-                API keys are read only on the server from Settings → Secrets and
-                never sent to the browser.
+                {t.readinessNote}
               </p>
             </div>
 
             <div className="bg-sand border border-light-outline-variant rounded-stitch p-gutter-lg flex flex-col gap-gutter-md">
               <span className="font-label text-label-sm uppercase text-wine">
-                Our promise
+                {t.promiseEyebrow}
               </span>
               <h3 className="font-headline text-headline-sm text-light-on-surface text-balance">
-                Every contribution is backed by clear safeguards and open
-                accountability.
+                {t.promiseTitle}
               </h3>
 
               <ul className="flex flex-col gap-gutter-sm">
-                {SAFEGUARD_ITEMS.map((item) => (
+                {t.safeguards.map((item) => (
                   <li
                     key={item}
                     className="flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface"
@@ -961,7 +943,7 @@ export function DonationCheckoutPage({
                 onClick={() => onNavigate('transparency')}
                 className="pt-gutter-xs inline-flex items-center gap-gutter-sm font-body text-label-lg text-wine hover:text-wine-dark transition-colors duration-state-change self-start cursor-pointer"
               >
-                <span>Read our accountability plan</span>
+                <span>{t.promiseLink}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             </div>

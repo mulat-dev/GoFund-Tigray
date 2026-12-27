@@ -9,97 +9,65 @@ import {
 } from 'lucide-react';
 import type { NavigateFn } from '../types';
 import { PageHero } from '../components/PageHero';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/translations';
 
 interface TransparencyPageProps {
   onNavigate: NavigateFn;
 }
 
-const DISCLOSURES = [
-  'Legal name and registration information of the receiving organization.',
-  'Fundraising purpose, target, duration and any restrictions.',
-  'Payment processing and currency conversion fees.',
-  'Amounts received, transferred, spent and remaining.',
-  'Programme progress and independently reviewable reports.',
-];
-
-const CHECKLIST_ITEMS = [
-  'Identify and verify the legal recipient organization.',
-  'Obtain written agreement defining roles, custody of funds, fees, refunds and reporting.',
-  'Confirm the organization is permitted to solicit and receive intended donations.',
-  'Implement hosted checkout, reconciliation, audit logs, and legal sign-off before enabling payment buttons.',
-];
-
 export function TransparencyPage({ onNavigate }: TransparencyPageProps) {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].transparency;
+  const pillarIcons = [Receipt, ShieldCheck, ClipboardCheck];
+
   return (
     <div>
       <PageHero
-        eyebrow="Transparency"
-        badgeLabel="Open accountability & reporting"
-        title="Every contribution should be accountable."
-        description="Clear financial records, verified partner reporting, and encrypted hosted checkout protect every supporter and every household."
+        eyebrow={t.eyebrow}
+        badgeLabel={t.badge}
+        title={t.title}
+        description={t.description}
       />
 
       <section className="py-section md:py-section-lg bg-light-surface">
         <div className="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
           {/* Three Accountability Pillars */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
-            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-lg flex flex-col gap-gutter-md">
-              <div className="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-wine">
-                <Receipt className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <header>
-                <h2 className="font-headline text-headline-sm text-light-on-surface">
-                  Financial records
-                </h2>
-              </header>
-              <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                Reconcile payment-provider records, fees, receipts and partner
-                transfers.
-              </p>
-            </article>
-
-            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-lg flex flex-col gap-gutter-md">
-              <div className="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-wine">
-                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <header>
-                <h2 className="font-headline text-headline-sm text-light-on-surface">
-                  Partner verification
-                </h2>
-              </header>
-              <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                Confirm registration, authority, bank ownership and programme
-                capacity.
-              </p>
-            </article>
-
-            <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-lg flex flex-col gap-gutter-md">
-              <div className="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-wine">
-                <ClipboardCheck className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <header>
-                <h2 className="font-headline text-headline-sm text-light-on-surface">
-                  Distribution evidence
-                </h2>
-              </header>
-              <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                Publish partner reports and supporting evidence while protecting
-                beneficiaries.
-              </p>
-            </article>
+            {t.pillars.map((pillar, idx) => {
+              const Icon = pillarIcons[idx] ?? Receipt;
+              return (
+                <article
+                  key={pillar.title}
+                  className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-lg flex flex-col gap-gutter-md"
+                >
+                  <div className="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-wine">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <header>
+                    <h2 className="font-headline text-headline-sm text-light-on-surface">
+                      {pillar.title}
+                    </h2>
+                  </header>
+                  <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                    {pillar.desc}
+                  </p>
+                </article>
+              );
+            })}
           </div>
 
           {/* Disclosure & Protection Split */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
             <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
               <span className="font-label text-label-sm uppercase text-wine">
-                Public reporting
+                {t.discloseEyebrow}
               </span>
               <h2 className="font-headline text-headline-md text-light-on-surface">
-                What we intend to disclose
+                {t.discloseTitle}
               </h2>
               <ul className="flex flex-col gap-gutter-sm">
-                {DISCLOSURES.map((item) => (
+                {t.disclosures.map((item) => (
                   <li
                     key={item}
                     className="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"
@@ -117,15 +85,13 @@ export function TransparencyPage({ onNavigate }: TransparencyPageProps) {
             <article className="h-full bg-sand border border-light-outline-variant rounded-stitch p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
               <div className="flex flex-col gap-gutter-md">
                 <span className="font-label text-label-sm uppercase text-wine">
-                  Privacy &amp; safeguarding
+                  {t.protectEyebrow}
                 </span>
                 <h2 className="font-headline text-headline-md text-light-on-surface">
-                  What we will protect
+                  {t.protectTitle}
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  Donor payment credentials, sensitive beneficiary details,
-                  exact locations that could put people at risk, and personal
-                  information shared without consent.
+                  {t.protectDesc}
                 </p>
               </div>
 
@@ -140,12 +106,10 @@ export function TransparencyPage({ onNavigate }: TransparencyPageProps) {
                 />
                 <div className="flex flex-col gap-gutter-xs">
                   <h3 className="font-body text-title-md text-light-on-surface">
-                    Encrypted hosted checkout
+                    {t.gateTitle}
                   </h3>
                   <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                    Card numbers, bank credentials, and mobile wallet PINs are
-                    entered exclusively on Stripe and Chapa hosted checkout
-                    pages—never stored on GoFund Tigray.
+                    {t.gateDesc}
                   </p>
                 </div>
               </div>
@@ -157,10 +121,10 @@ export function TransparencyPage({ onNavigate }: TransparencyPageProps) {
             <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
               <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-sm uppercase text-wine">
-                  Governance standards
+                  {t.stdEyebrow}
                 </span>
                 <h2 className="font-headline text-headline-md text-light-on-surface">
-                  Accountability &amp; verification standards
+                  {t.stdTitle}
                 </h2>
               </div>
               <button
@@ -168,13 +132,13 @@ export function TransparencyPage({ onNavigate }: TransparencyPageProps) {
                 onClick={() => onNavigate('donate')}
                 className="inline-flex items-center gap-gutter-sm font-body text-label-lg text-wine hover:text-wine-dark transition-colors duration-state-change cursor-pointer"
               >
-                <span>Go to donate page</span>
+                <span>{t.stdCta}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md pt-gutter-xs">
-              {CHECKLIST_ITEMS.map((item) => (
+              {t.checklist.map((item) => (
                 <div
                   key={item}
                   className="flex items-start gap-gutter-sm p-gutter-md rounded-stitch bg-light-surface-container-low border border-light-outline-variant"

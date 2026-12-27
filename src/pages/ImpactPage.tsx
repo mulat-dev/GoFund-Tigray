@@ -1,21 +1,18 @@
 import { BarChart3, CheckCircle2 } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
-
-const REPORT_ITEMS = [
-  'Funds received and payment fees',
-  'Funds transferred to implementing partners',
-  'Food and essential supplies procured',
-  'Distribution locations and reporting periods',
-  'Verified household or individual reach, using safe aggregation',
-];
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/translations';
 
 export function ImpactPage() {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].impact;
+
   return (
     <div>
       <PageHero
-        eyebrow="Our impact"
-        title="Evidence before numbers."
-        description="We will publish measurable results only when they are supported by partner records and appropriate verification."
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
       />
 
       <section className="py-section md:py-section-lg bg-light-surface">
@@ -31,21 +28,20 @@ export function ImpactPage() {
             />
             <div className="flex flex-col gap-gutter-xs">
               <h2 className="font-headline text-headline-sm text-light-on-surface">
-                No impact figures published yet
+                {t.noticeTitle}
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                We will not display invented donation totals, beneficiary counts
-                or food distribution numbers.
+                {t.noticeDesc}
               </p>
             </div>
           </div>
 
           <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
             <h3 className="font-headline text-headline-sm text-light-on-surface">
-              Once a partner is confirmed, this page will report:
+              {t.listTitle}
             </h3>
             <ul className="flex flex-col gap-gutter-sm">
-              {REPORT_ITEMS.map((item) => (
+              {t.items.map((item) => (
                 <li
                   key={item}
                   className="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant"

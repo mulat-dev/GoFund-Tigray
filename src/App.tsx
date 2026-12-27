@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   ROUTE_PATHS,
-  ROUTE_TITLES,
   type NavigateOptions,
   type PageRoute,
 } from './types';
 import { Layout } from './components/Layout';
 import { usePaymentConfig } from './hooks/usePaymentConfig';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
+import { ROUTE_TITLES_BY_LANG } from './i18n/translations';
 import { HomePage } from './pages/HomePage';
 import { MissionPage } from './pages/MissionPage';
 import { CampaignsPage } from './pages/CampaignsPage';
@@ -37,7 +38,8 @@ function parseRouteFromHash(): PageRoute {
   return PATH_TO_ROUTE[cleanPath] ?? 'home';
 }
 
-export default function App() {
+function AppContent() {
+  const { lang } = useLanguage();
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(() =>
     typeof window !== 'undefined' ? parseRouteFromHash() : 'home'
   );
@@ -50,8 +52,8 @@ export default function App() {
       : 'ready';
 
   useEffect(() => {
-    document.title = ROUTE_TITLES[currentRoute];
-  }, [currentRoute]);
+    document.title = ROUTE_TITLES_BY_LANG[lang][currentRoute];
+  }, [currentRoute, lang]);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -131,5 +133,13 @@ export default function App() {
     >
       {renderPage()}
     </Layout>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }

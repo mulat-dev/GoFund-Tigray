@@ -2,21 +2,26 @@ import { Heart, Receipt, ShieldCheck } from 'lucide-react';
 import { DESIGN_IMAGES, type NavigateFn } from '../types';
 import { PageHero } from '../components/PageHero';
 import { ResilientImage } from '../components/ResilientImage';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/translations';
 
 interface CampaignDetailPageProps {
   onNavigate: NavigateFn;
 }
 
 export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].campaignDetail;
+
   return (
     <div>
       <PageHero
-        backLabel="Back to Campaigns"
+        backLabel={t.backLabel}
         onBack={() => onNavigate('campaigns')}
-        eyebrow="Eastern Tigray · Food Security"
-        badgeLabel="Urgent appeal · Direct relief"
-        title="Household Grain & Essential Food Support for Adigrat Communities"
-        description="An urgent community-led appeal funding staple grain procurement and local household distribution alongside accountable humanitarian partners."
+        eyebrow={t.eyebrow}
+        badgeLabel={t.badge}
+        title={t.title}
+        description={t.description}
       />
 
       <section className="py-section md:py-section-lg bg-light-surface">
@@ -31,28 +36,23 @@ export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
                 fallbackLabel="Eastern Tigray agricultural corridor"
               />
               <figcaption className="px-gutter-md py-3 bg-light-surface-container-low border-t border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
-                Eastern Tigray agricultural corridor.
+                {t.caption}
               </figcaption>
             </figure>
 
             {/* Needs & Scope */}
             <article className="flex flex-col gap-gutter-md">
               <span className="font-label text-label-sm uppercase text-wine">
-                The need &amp; approach
+                {t.needEyebrow}
               </span>
               <h2 className="font-headline text-headline-md text-light-on-surface text-balance">
-                Direct staple support coordinated with local capacity.
+                {t.needTitle}
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                Households across Eastern Tigray face acute food gaps and rising
-                staple prices. This appeal directs contributions toward vetted
-                implementing partners with established grain procurement and
-                community distribution networks.
+                {t.needP1}
               </p>
               <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                Priority will be given to female-headed households, elderly
-                residents, and families with young children, using transparent
-                selection criteria documented by the implementing partner.
+                {t.needP2}
               </p>
             </article>
 
@@ -63,22 +63,21 @@ export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
             >
               <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                 <h3 className="font-headline text-headline-sm text-light-on-surface">
-                  Intended use of funds
+                  {t.budgetTitle}
                 </h3>
                 <span className="font-label text-label-md text-wine bg-light-surface-variant px-2.5 py-1 rounded-full">
-                  Budget allocation
+                  {t.budgetBadge}
                 </span>
               </div>
               <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                Allocations are tracked alongside partner agreements, settlement
-                statements, and payment-provider fee schedules.
+                {t.budgetDesc}
               </p>
 
               <div className="flex flex-col gap-gutter-md pt-gutter-xs">
                 <div className="flex flex-col gap-gutter-xs">
                   <div className="flex items-center justify-between gap-gutter-sm">
                     <span className="font-body text-title-md text-light-on-surface">
-                      Staple grain &amp; pulses procurement
+                      {t.b1Title}
                     </span>
                     <span className="font-body text-label-lg text-wine tabular-nums">
                       82%
@@ -91,15 +90,14 @@ export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
                     />
                   </div>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Teff, sorghum, wheat flour, and cooking oil sourced through
-                    verified regional suppliers.
+                    {t.b1Desc}
                   </p>
                 </div>
 
                 <div className="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
                   <div className="flex items-center justify-between gap-gutter-sm">
                     <span className="font-body text-title-md text-light-on-surface">
-                      Local storage &amp; last-mile distribution
+                      {t.b2Title}
                     </span>
                     <span className="font-body text-label-lg text-wine tabular-nums">
                       11%
@@ -112,15 +110,14 @@ export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
                     />
                   </div>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Transport, cooperative warehousing, and community
-                    distribution staffing.
+                    {t.b2Desc}
                   </p>
                 </div>
 
                 <div className="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
                   <div className="flex items-center justify-between gap-gutter-sm">
                     <span className="font-body text-title-md text-light-on-surface">
-                      Payment fees &amp; independent verification
+                      {t.b3Title}
                     </span>
                     <span className="font-body text-label-lg text-wine tabular-nums">
                       7%
@@ -133,8 +130,7 @@ export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
                     />
                   </div>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Hosted checkout processing, currency settlement, and
-                    third-party audit reconciliation.
+                    {t.b3Desc}
                   </p>
                 </div>
               </div>
@@ -143,10 +139,10 @@ export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
             {/* Reporting & Verification Commitments */}
             <section id="reporting" className="flex flex-col gap-gutter-md">
               <span className="font-label text-label-sm uppercase text-wine">
-                How results will be reported
+                {t.reportEyebrow}
               </span>
               <h3 className="font-headline text-headline-md text-light-on-surface text-balance">
-                Evidence before numbers.
+                {t.reportTitle}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
                 <article className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-lg flex flex-col gap-gutter-sm">
@@ -154,11 +150,10 @@ export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
                     <Receipt className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <h4 className="font-headline text-headline-sm text-light-on-surface">
-                    Reconciled transfers
+                    {t.r1Title}
                   </h4>
                   <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                    Every batch transfer to the implementing partner will be
-                    matched to bank settlement records and procurement receipts.
+                    {t.r1Desc}
                   </p>
                 </article>
 
@@ -167,11 +162,10 @@ export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
                     <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <h4 className="font-headline text-headline-sm text-light-on-surface">
-                    Safeguarded reach
+                    {t.r2Title}
                   </h4>
                   <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-                    Household reach will be published in safe aggregated totals,
-                    protecting beneficiary identities and sensitive locations.
+                    {t.r2Desc}
                   </p>
                 </article>
               </div>
@@ -186,7 +180,7 @@ export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
             <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-lg flex flex-col gap-gutter-lg">
               <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-sm uppercase text-wine">
-                  Campaign target
+                  {t.targetLabel}
                 </span>
                 <div className="flex items-baseline justify-between gap-gutter-sm">
                   <span className="font-headline text-headline-md text-light-on-surface tabular-nums">
@@ -197,34 +191,33 @@ export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
                   <div className="h-full bg-wine rounded-full w-0" />
                 </div>
                 <p className="font-body text-body-sm text-light-on-surface-variant pt-gutter-xs">
-                  Verified totals will update as confirmed webhook receipts are
-                  reconciled.
+                  {t.targetNote}
                 </p>
               </div>
 
               <dl className="grid grid-cols-1 gap-gutter-sm py-gutter-md border-y border-light-outline-variant">
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <dt className="font-body text-body-sm text-light-on-surface-variant">
-                    Target region
+                    {t.metaRegion}
                   </dt>
                   <dd className="font-body text-label-lg text-light-on-surface">
-                    Adigrat, Eastern Tigray
+                    {t.metaRegionVal}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <dt className="font-body text-body-sm text-light-on-surface-variant">
-                    Priority need
+                    {t.metaPriority}
                   </dt>
                   <dd className="font-body text-label-lg text-wine">
-                    Emergency staple grain
+                    {t.metaPriorityVal}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <dt className="font-body text-body-sm text-light-on-surface-variant">
-                    Target reach
+                    {t.metaReach}
                   </dt>
                   <dd className="font-body text-label-lg text-light-on-surface tabular-nums">
-                    ~350 households
+                    {t.metaReachVal}
                   </dd>
                 </div>
               </dl>
@@ -237,7 +230,7 @@ export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
                 >
                   <Heart className="w-4 h-4 fill-current shrink-0" aria-hidden="true" />
                   <span className="font-body text-label-lg">
-                    Donate to this campaign
+                    {t.donateCta}
                   </span>
                 </button>
 
@@ -247,14 +240,13 @@ export function CampaignDetailPage({ onNavigate }: CampaignDetailPageProps) {
                   className="w-full inline-flex items-center justify-center gap-gutter-sm bg-cream hover:bg-sand text-wine border border-light-outline-variant rounded-sm px-gutter-lg py-3 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine cursor-pointer"
                 >
                   <span className="font-body text-label-lg">
-                    Discuss a partnership
+                    {t.partnerCta}
                   </span>
                 </button>
               </div>
 
               <p className="font-body text-body-sm text-light-on-surface-variant text-center">
-                Processed securely via Stripe (International) and Chapa
-                (Ethiopia · ETB).
+                {t.footerNote}
               </p>
             </div>
           </aside>

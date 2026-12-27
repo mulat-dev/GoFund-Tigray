@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { RotateCcw } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/translations';
 
 interface InterestFormProps {
   idPrefix: string;
@@ -12,6 +14,8 @@ export function InterestForm({
   heading,
   messagePlaceholder,
 }: InterestFormProps) {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].form;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -19,7 +23,7 @@ export function InterestForm({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const displayName = name.trim() || 'friend';
+    const displayName = name.trim() || (lang === 'ti' ? 'ዓርኪ' : 'friend');
     setSubmittedName(displayName);
   };
 
@@ -40,7 +44,7 @@ export function InterestForm({
           {heading}
         </h2>
         <p className="font-body text-body-sm text-light-on-surface-variant">
-          Demo form only. It does not send or store your information yet.
+          {t.demoNote}
         </p>
       </div>
 
@@ -49,7 +53,7 @@ export function InterestForm({
           htmlFor={`${idPrefix}-name`}
           className="font-body text-label-lg text-light-on-surface"
         >
-          Your name
+          {t.nameLabel}
         </label>
         <input
           id={`${idPrefix}-name`}
@@ -57,7 +61,7 @@ export function InterestForm({
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Full name"
+          placeholder={t.namePlaceholder}
           className="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface transition-colors duration-state-change"
         />
       </div>
@@ -67,7 +71,7 @@ export function InterestForm({
           htmlFor={`${idPrefix}-email`}
           className="font-body text-label-lg text-light-on-surface"
         >
-          Email address
+          {t.emailLabel}
         </label>
         <input
           id={`${idPrefix}-email`}
@@ -75,7 +79,7 @@ export function InterestForm({
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@domain.org"
+          placeholder={t.emailPlaceholder}
           className="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface transition-colors duration-state-change"
         />
       </div>
@@ -85,7 +89,7 @@ export function InterestForm({
           htmlFor={`${idPrefix}-message`}
           className="font-body text-label-lg text-light-on-surface"
         >
-          How would you like to help?
+          {t.messageLabel}
         </label>
         <textarea
           id={`${idPrefix}-message`}
@@ -104,7 +108,7 @@ export function InterestForm({
           className="inline-flex items-center justify-center gap-gutter-sm bg-wine hover:bg-wine-dark text-light-on-primary rounded-sm px-gutter-lg py-3.5 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine cursor-pointer"
         >
           <span className="font-body text-label-lg whitespace-nowrap">
-            Preview submission
+            {t.submit}
           </span>
         </button>
 
@@ -115,7 +119,7 @@ export function InterestForm({
             className="inline-flex items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-wine font-body text-label-lg transition-colors duration-state-change cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
-            <span>Clear preview</span>
+            <span>{t.clear}</span>
           </button>
         )}
       </div>
@@ -126,8 +130,7 @@ export function InterestForm({
           aria-live="polite"
           className="bg-light-tertiary-container text-light-on-tertiary-container rounded-sm px-gutter-md py-3 font-body text-body-sm"
         >
-          Thank you, {submittedName}. This is a preview only; the form has not
-          sent or saved your information.
+          {t.status(submittedName)}
         </p>
       )}
     </form>
