@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 
-export type Language = 'en' | 'ti';
+export type Language = 'en' | 'ti' | 'am';
 
 const STORAGE_KEY = 'gofund_tigray_lang';
 
@@ -26,7 +26,7 @@ function getInitialLanguage(): Language {
   if (typeof window === 'undefined') return 'en';
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'ti' || saved === 'en') return saved;
+    if (saved === 'ti' || saved === 'am' || saved === 'en') return saved;
   } catch {
     // Ignore storage errors
   }
@@ -47,7 +47,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const toggleLang = useCallback(() => {
     setLangState((prev) => {
-      const next: Language = prev === 'en' ? 'ti' : 'en';
+      const next: Language = prev === 'en' ? 'ti' : prev === 'ti' ? 'am' : 'en';
       try {
         window.localStorage.setItem(STORAGE_KEY, next);
       } catch {

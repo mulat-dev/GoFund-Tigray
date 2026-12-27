@@ -23,7 +23,8 @@ export function InterestForm({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const displayName = name.trim() || (lang === 'ti' ? 'ዓርኪ' : 'friend');
+    const displayName =
+      name.trim() || (lang === 'ti' ? 'ዓርኪ' : lang === 'am' ? 'ወዳጅ' : 'friend');
     setSubmittedName(displayName);
   };
 

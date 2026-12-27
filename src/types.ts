@@ -45,9 +45,9 @@ export const ROUTE_PATHS: Record<PageRoute, string> = {
 export const DESIGN_IMAGES = {
   heroLandscape: '/src/assets/images/hero_tigray_field_1797694742668.jpg',
   splitCommunityCare:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAFox9ewqmobRhYIE7rtBd2UAeLeFNcwgtjdcBmo9GYs2NO-J8OVqEN1zddgnjvuKsBUwF7FutrCL9GQVPUT-XrqH0SiiuVbEziAdjZyrmBIT09ZW3ea7uE0o8HWEPOZgjaDQIMTLXmgjMUkhoT9IQWRp0066UYcdBTlGVjKm8Bvc1EGHc1czoy22Q9JzuhUMh25IOD-x6EilAmPHWikfqwL5cJDGr10_unP-gI0ECJhwnCdwMXE-3_vMEtyb99',
+    '/src/assets/images/community_grain_care_1798374802984.jpg',
   campaignEasternTigray:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB0xMmOF-w5NLRLCcRMStw8-JLORZH_wVnqdiSTVFn6iNULZ-C5_GXsZREBDAb49Xqxvrp7A9ANewqv9WF-FeUd2B0_-0-BK-xwv3nTlkr8NsJbfETa6KPL6H0gZIFlpEVFe945pSJGR7zl0cxOxsyCzw7FUfPkdbFvZIRofxeHASYJ0l5fXgY1JOvDUoe9CyVbaSUiyzTyeIb_vcD0C3S4Sct2vCvIw2fDi151p4Z9z8L9OcykxHtJoHSkFs7nhTw',
+    '/src/assets/images/eastern_tigray_corridor_1798374803390.jpg',
 } as const;
 
 export interface NavigateOptions {

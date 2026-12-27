@@ -30,6 +30,20 @@ export const ROUTE_TITLES_BY_LANG: Record<Language, Record<PageRoute, string>> =
     faqs: 'GoFund Tigray — ተደጋጊሞም ዝሕተቱ ሕቶታት',
     contact: 'GoFund Tigray — ርኸቡና',
   },
+  am: {
+    home: 'GoFund Tigray — በጋራ ትግራይን መመገብ እንችላለን',
+    mission: 'GoFund Tigray — ተልእኮአችን',
+    campaigns: 'GoFund Tigray — ዘመቻዎች',
+    'campaign-detail': 'GoFund Tigray — የዘመቻ ዝርዝር',
+    donate: 'GoFund Tigray — ይለግሱ',
+    impact: 'GoFund Tigray — ተፅዕኖአችን',
+    stories: 'GoFund Tigray — ታሪኮች እና ዜናዎች',
+    transparency: 'GoFund Tigray — ግልፅነት',
+    volunteer: 'GoFund Tigray — በጎ ፈቃደኛ ይሁኑ',
+    fundraise: 'GoFund Tigray — ገንዘብ ያሰባስቡ',
+    faqs: 'GoFund Tigray — ተደጋጋሚ ጥያቄዎች',
+    contact: 'GoFund Tigray — ያግኙን',
+  },
 };
 
 export interface NavTranslations {
@@ -973,6 +987,455 @@ export const UI_TEXT = {
       clear: 'ቅጥዒ ኣጽሪ',
       status: (name: string) =>
         `የቐንየልና ${name}። ንGoFund Tigray ብምርካብኩም ነመስግን።`,
+    },
+  },
+  am: {
+    nav: {
+      home: 'መነሻ',
+      mission: 'ተልእኮአችን',
+      campaigns: 'ዘመቻዎች',
+      impact: 'ተፅዕኖአችን',
+      stories: 'ታሪኮች',
+      transparency: 'ግልፅነት',
+      donate: 'ይለግሱ',
+      volunteer: 'በጎ ፈቃደኛ',
+      fundraise: 'ገንዘብ ያሰባስቡ',
+      contact: 'ያግኙን',
+      faqs: 'ጥያቄዎች',
+      toggleNav: 'ማውጫውን ክፈት/ዝጋ',
+      footerSummary:
+        'በማህበረሰብ የሚመራ ሰብአዊ እርዳታ መድረክ — አስቸኳይ አለም አቀፍ እና የሀገር ውስጥ ድጋፍን በቀጥታ በትግራይ የምግብ እጥረት ከገጠማቸው ቤተሰቦች ጋር የሚያገናኝ።',
+      exploreHeading: 'ያስሱ',
+      getInvolvedHeading: 'ይሳተፉ',
+      commitmentHeading: 'ቃል ኪዳናችን',
+      commitmentReady:
+        'ሁሉም ልገሳዎች በተመሰጠረ እና ደህንነቱ በተጠበቀ የክፍያ ገጽ ተፈጽመው በግልፅ ሪፖርት ይቀርባሉ።',
+      commitmentTest:
+        'የክፍያ ስርዓቱ በማረጋገጫ ሂደት ላይ ይገኛል።',
+      badgeLive: 'ቀጥታ · ደህንነቱ የተጠበቀ ክፍያ ክፍት ነው',
+      badgeTest: 'ማረጋገጫ',
+      badgeReady: 'ይፋዊ ጥሪ · ደህንነቱ የተጠበቀ ክፍያ',
+      copyright: '© 2026 GoFund Tigray',
+      valuesLine: 'ሰብአዊነት · ትብብር · ግልፅነት',
+    } satisfies NavTranslations,
+    home: {
+      eyebrow: 'የእንክብካቤ ማህበረሰብ',
+      titleLine1: 'በጋራ ትግራይን',
+      titleLine2: 'መመገብ እንችላለን።',
+      subtitle:
+        'መርዳት የሚፈልጉ ሰዎችን ከምግብ እጥረት ጋር ከሚታገሉ ማህበረሰቦች ጎን ከሚሰሩ ተጠያቂ ሰብአዊ አጋሮች ጋር እናገናኛለን።',
+      primaryCta: 'አሁኑኑ ይለግሱ',
+      secondaryCta: 'ንቁ ዘመቻዎችን ይመልከቱ',
+      trustLine: 'ከልግስና ወደ ትርጉም ያለው ድጋፍ የታመነ መንገድ እንገነባለን',
+      stripPeople: 'ሰው ከሁሉ በፊት',
+      stripPartners: 'ተጠያቂ አጋርነት',
+      stripReporting: 'ግልፅ ሪፖርት',
+      stripDignity: 'የማህበረሰብ ክብር',
+      whyEyebrow: 'ይህ ለምን አስፈላጊ ነው',
+      whyTitle: 'ትብብር ወደ ተጨባጭ ድጋፍ መምራት አለበት።',
+      whySubtitle:
+        'የምግብ እጥረት ቤተሰቦችን በተወሳሰበ መንገድ ይጎዳል። አላማችን ደጋፊዎች በታመኑ ድርጅቶች በኩል በግልፅ መረጃ እርዳታቸውን እንዲያበረክቱ ማገዝ ነው።',
+      cardFoodTitle: 'የምግብ እርዳታ',
+      cardFoodDesc:
+        'በተመረጡ አጋሮች የሚተገበሩ የተረጋገጡ የምግብ እና መሰረታዊ ፍላጎት መርሃ ግብሮችን ይደግፉ።',
+      cardCommunityTitle: 'የማህበረሰብ አጋርነት',
+      cardCommunityDesc:
+        'የአካባቢ ፍላጎቶችን ከሚረዱ እና የሰዎችን ክብር ከሚጠብቁ ድርጅቶች ጋር መስራት።',
+      cardOpenTitle: 'ግልፅ ተጠያቂነት',
+      cardOpenDesc:
+        'ስለተሰበሰበው ገንዘብ፣ የመርሃ ግብር ወጪዎች እና የተረጋገጡ ውጤቶች ግልፅ ዝማኔዎችን ማቅረብ።',
+      splitEyebrow: 'ጥንቃቄ የተሞላበት አካሄድ',
+      splitTitle: 'እምነት የእርዳታው አካል ነው።',
+      splitP1:
+        'GoFund Tigray አስቸኳይ የማህበረሰብ ትብብርን በትግራይ እህል እና መሰረታዊ ቁሳቁሶችን ከሚያከፋፍሉ ተጠያቂ ሰብአዊ አጋሮች ጋር በቀጥታ ያገናኛል።',
+      splitP2:
+        'እያንዳንዱ ልገሳ በተረጋገጡ የክፍያ መንገዶች፣ በግልፅ የአገልግሎት ክፍያ ዝርዝር፣ በይፋዊ ደረሰኝ እና በህዝባዊ ሪፖርት ይመራል።',
+      splitLink: 'ተጠያቂነት እንዴት እንደሚሰራ',
+      waysEyebrow: 'የመሳተፊያ መንገዶች',
+      waysTitle: 'ለመርዳት ከአንድ በላይ መንገዶች አሉ።',
+      waysSubtitle:
+        'በኢትዮጵያም ሆነ በውጭ ሀገር ቢሆኑ፣ ኃላፊነት የተሞላበት ምላሽ በመገንባት መሳተፍ ይችላሉ።',
+      way1Title: 'ዘመቻን ይደግፉ',
+      way1Desc:
+        'ከየትኛውም የአለም ክፍል በአለም አቀፍ ካርዶች፣ Apple Pay፣ Google Pay፣ ቴሌብር ወይም በኢትዮጵያ ባንኮች በደህንነት ይለግሱ።',
+      way1Cta: 'አሁኑኑ ይለግሱ',
+      way2Title: 'በክህሎትዎ ያግዙ',
+      way2Desc:
+        'ጊዜዎን፣ ሙያዊ ክህሎትዎን ወይም የማህበረሰብ ግንኙነትዎን ለተነሳሽነቱ ያበርክቱ።',
+      way2Cta: 'በጎ ፈቃደኛ ይሁኑ',
+      way3Title: 'የገንዘብ ማሰባሰብ ይጀምሩ',
+      way3Desc:
+        'ግንዛቤን ለማሳደግ እና በተገቢው ፍቃድ በማህበረሰብ የሚመራ የገንዘብ ማሰባሰብ ለማዘጋጀት ያግዙ።',
+      way3Cta: 'የገንዘብ ማሰባሰብ መረጃ',
+      ctaEyebrow: 'የጥረቱ አካል ይሁኑ',
+      ctaTitle: 'በጋራ ስንሰራ ርህራሄ ያድጋል።',
+      ctaSubtitle: 'ማህበረሰቦችን ለመደገፍ ግልፅ እና ኃላፊነት የተሞላበት መንገድ እንድንገነባ ያግዙን።',
+      ctaButton: 'ያግኙን',
+    },
+    campaigns: {
+      eyebrow: 'ዘመቻዎች',
+      badge: 'አስቸኳይ እርዳታ · ግልፅ ሪፖርት',
+      title: 'ያተኮረ ድጋፍ፣ ግልፅ አላማ።',
+      subtitle:
+        'እያንዳንዱ ጥሪ የሚደገፉ ማህበረሰቦችን፣ የገንዘብ ግብን፣ የገንዘቡን አጠቃቀም እና ሪፖርት እንዴት እንደሚቀርብ በግልፅ ያብራራል።',
+      bannerEyebrow: 'አስቸኳይ ምላሽ',
+      bannerTitle: 'እያንዳንዱ ልገሳ የምግብ እርዳታን ለተቸገሩ ቤተሰቦች ያደርሳል።',
+      bannerDesc:
+        'እያንዳንዱ ዘመቻ ቦታውን እና ፍላጎቱን፣ የገንዘብ ግብን፣ የገንዘቡን አጠቃቀም እና ደረሰኞች እንዴት እንደሚቀርቡ ይዘረዝራል።',
+      bannerCta: 'አሁኑኑ ይለግሱ',
+      listEyebrow: 'ንቁ ዘመቻዎች',
+      listTitle: 'ወቅታዊ የምግብ ዋስትና ቅድሚያዎች።',
+      card1Location: 'አዲግራት፣ ምስራቅ ትግራይ',
+      card1Badge: 'አስቸኳይ ጥሪ',
+      card1Title: 'ለአዲግራት ማህበረሰቦች የቤት እህል እና መሰረታዊ ምግብ ድጋፍ',
+      card1Desc:
+        'ከተጠያቂ አጋሮች ጋር በመተባበር መሰረታዊ እህል ለመግዛት እና ለማከፋፈል የተጀመረ አስቸኳይ ጥሪ።',
+      card1TargetLabel: 'የዘመቻ ግብ',
+      card1Cta: 'ዘመቻውን ይመልከቱ እና ይለግሱ',
+      card2Stage: 'የአጋሮች ቅንጅት',
+      card2Location: 'መቀሌ እና መካከለኛው ትግራይ',
+      card2Badge: 'የሚመጣ',
+      card2Title: 'የእናቶች እና ህፃናት የስነ-ምግብ ጥቅሎች',
+      card2Desc:
+        'የተመጣጠነ ምግብ እና ንፁህ ውሃ መሳሪያዎችን ለማድረስ ከአካባቢ ክሊኒኮች ጋር ትብብር እየተካሄደ ነው።',
+      card2StatusLabel: 'ሁኔታ',
+      card2Status: 'በዝግጅት ላይ',
+      card2Cta: 'የተጠያቂነት መስፈርቶቻችንን ይመልከቱ',
+    },
+    campaignDetail: {
+      backLabel: 'ወደ ዘመቻዎች ተመለስ',
+      eyebrow: 'ምስራቅ ትግራይ · የምግብ ዋስትና',
+      badge: 'አስቸኳይ ጥሪ · ቀጥታ እርዳታ',
+      title: 'ለአዲግራት ማህበረሰቦች የቤት እህል እና መሰረታዊ ምግብ ድጋፍ',
+      description:
+        'ከተጠያቂ ሰብአዊ አጋሮች ጋር በመተባበር መሰረታዊ እህል ለመግዛት እና ለቤተሰቦች ለማከፋፈል የተጀመረ አስቸኳይ የማህበረሰብ ጥሪ።',
+      caption: 'የምስራቅ ትግራይ የእርሻ አካባቢ።',
+      needEyebrow: 'ፍላጎቱ እና አካሄዱ',
+      needTitle: 'ከአካባቢ አቅም ጋር የተቀናጀ ቀጥታ የእህል ድጋፍ።',
+      needP1:
+        'በምስራቅ ትግራይ ያሉ ቤተሰቦች ከፍተኛ የምግብ እጥረት እና የመሰረታዊ እህል ዋጋ ንረት እያጋጠማቸው ነው። ይህ ጥሪ ልገሳዎችን ወደተረጋገጡ እና የማከፋፈያ መረብ ወዳላቸው አጋሮች ያቀናል።',
+      needP2:
+        'ቅድሚያ በሴቶች ለሚመሩ ቤተሰቦች፣ ለአረጋውያን እና ትናንሽ ልጆች ላሏቸው ቤተሰቦች በግልፅ መስፈርት ይሰጣል።',
+      budgetTitle: 'የታሰበ የገንዘብ አጠቃቀም',
+      budgetBadge: 'የበጀት ምደባ',
+      budgetDesc:
+        'ምደባዎች ከአጋር ስምምነቶች፣ ከባንክ መግለጫዎች እና ከክፍያ አገልግሎት ክፍያዎች ጋር አብረው ይከታተላሉ።',
+      b1Title: 'መሰረታዊ እህል እና ጥራጥሬ ግዢ',
+      b1Desc: 'ከተረጋገጡ የአካባቢ አቅራቢዎች የተገዛ ጤፍ፣ ማሽላ፣ ስንዴ ዱቄት እና የምግብ ዘይት።',
+      b2Title: 'የአካባቢ ማከማቻ እና ስርጭት',
+      b2Desc: 'ትራንስፖርት፣ የህብረት ስራ ማከማቻ እና የማከፋፈል ሰራተኞች ወጪ።',
+      b3Title: 'የክፍያ ክፍያዎች እና ገለልተኛ ማረጋገጫ',
+      b3Desc: 'ደህንነቱ የተጠበቀ የክፍያ ሂደት፣ የምንዛሪ ማስተካከያ እና የኦዲት ማረጋገጫ።',
+      reportEyebrow: 'ውጤቶች እንዴት እንደሚቀርቡ',
+      reportTitle: 'ተጠያቂ ሪፖርት።',
+      r1Title: 'የተስተካከሉ ዝውውሮች',
+      r1Desc: 'ወደ አጋሩ የሚተላለፍ እያንዳንዱ ገንዘብ ከባንክ ሰነዶች እና ከግዢ ደረሰኞች ጋር ይዛመዳል።',
+      r2Title: 'ደህንነቱ የተጠበቀ ተደራሽነት',
+      r2Desc: 'የተጠቃሚዎችን ክብር እና ደህንነት በመጠበቅ በተጠቃለለ ቁጥር ሪፖርት ይወጣል።',
+      targetLabel: 'የዘመቻ ግብ',
+      targetNote: 'የተረጋገጡ የአጋር ደረሰኞች ሲስተካከሉ እድገቱ ይዘመናል።',
+      metaRegion: 'የታለመ አካባቢ',
+      metaRegionVal: 'አዲግራት፣ ምስራቅ ትግራይ',
+      metaPriority: 'ቀዳሚ ፍላጎት',
+      metaPriorityVal: 'አስቸኳይ መሰረታዊ እህል',
+      metaReach: 'የታለመ ተደራሽነት',
+      metaReachVal: '~350 ቤተሰቦች',
+      donateCta: 'ለዚህ ዘመቻ ይለግሱ',
+      partnerCta: 'ስለ አጋርነት ይወያዩ',
+      footerNote: 'በChapa (ETB እና USD ካርድ) እና Stripe በደህንነት ይፈጸማል።',
+    },
+    donate: {
+      backLabel: 'ወደ ዘመቻ ዝርዝር ተመለስ',
+      eyebrow: 'ለትግራይ ይለግሱ',
+      badgeLive: 'ቀጥታ ደህንነቱ የተጠበቀ ክፍያ ክፍት ነው',
+      badgeTest: 'ማረጋገጫ',
+      badgeReady: 'አስቸኳይ የእርዳታ ጥሪ · ቀጥታ ድጋፍ',
+      title: 'ልግስናዎ አሁኑኑ ለሚፈልጉ ቤተሰቦች ይደርሳል።',
+      subtitle:
+        'በተመሰጠረ የክፍያ ገጽ በቀጥታ ይደግፉ — ከውጭ ሀገር በChapa (USD ቪዛ/ማስተርካርድ) ወይም በStripe፣ በኢትዮጵያ ደግሞ በቴሌብር፣ CBE Birr፣ M-Pesa እና ባንኮች።',
+      testTitle: 'የማረጋገጫ ሁኔታ',
+      testDesc:
+        'የክፍያ ስርዓቱ በመጨረሻ የማረጋገጫ ሂደት ላይ ይገኛል።',
+      formTitle: 'አስተዋጽኦ ያድርጉ',
+      formDesc:
+        'ክልልዎን፣ መጠኑን እና የክፍያ መንገድዎን ይምረጡ።',
+      regionLabel: 'ከየት ነው የሚለግሱት?',
+      regionIntl: 'አለም አቀፍ',
+      regionLocal: 'ኢትዮጵያ',
+      freqLabel: 'የልገሳ ድግግሞሽ',
+      freqOneTime: 'አንድ ጊዜ',
+      freqMonthly: 'ወርሃዊ',
+      currencyLabel: 'ምንዛሪ',
+      amountLabel: 'ወይም ሌላ መጠን ያስገቡ',
+      presetLabel: 'የተመከረ መጠን',
+      receiptTitle: 'የደረሰኝ ዝርዝር',
+      receiptDesc: 'ይፋዊ የልገሳ ደረሰኝዎን ለማዘጋጀት ያገለግላል።',
+      firstNameLabel: 'ስም',
+      lastNameLabel: 'የአባት ስም (አማራጭ)',
+      emailLabel: 'ኢሜይል አድራሻ',
+      selectedLabel: 'የተመረጠ ልገሳ',
+      netLabelCovered: 'ለአጋሩ የሚደርስ ግምት (ክፍያው ተሸፍኗል)',
+      netLabelAfter: 'ለአጋሩ የሚደርስ ግምት (ከክፍያ በኋላ)',
+      preparingBtn: 'ክፍያ በመዘጋጀት ላይ…',
+      continueChapa: 'ወደ Chapa ክፍያ ይቀጥሉ',
+      continueStripe: 'ወደ Stripe ክፍያ ይቀጥሉ',
+      connectChapa: 'ክፍያው በአሁኑ ጊዜ አይገኝም',
+      connectStripe: 'ክፍያው በአሁኑ ጊዜ አይገኝም',
+      selectMethod: 'የክፍያ መንገድ ይምረጡ',
+      viewSteps: 'የክፍያ ደረጃዎችን ይመልከቱ',
+      chapaOneTimeNote:
+        'ይህ መንገድ የአንድ ጊዜ ልገሳን ይደግፋል። ለመቀጠል ወደ "አንድ ጊዜ" ይቀይሩ።',
+      safeNoteActive:
+        'ሁሉም ልገሳዎች በይፋዊ ደረሰኝ በተመሰጠረ የክፍያ ገጽ ይፈጸማሉ።',
+      safeNoteChapaUsd:
+        'አለም አቀፍ የUSD ካርድ ልገሳዎች በChapa በደህንነት ይፈጸማሉ።',
+      safeNoteChapaEtb:
+        'የሀገር ውስጥ የETB ልገሳዎች በChapa በደህንነት ይፈጸማሉ።',
+      safeNoteStripe:
+        'አለም አቀፍ የካርድ እና ዋሌት ልገሳዎች በStripe በደህንነት ይፈጸማሉ።',
+      safeNoteOther:
+        'ደረጃዎችን እና የሚገመተውን ክፍያ ለማየት የክፍያ መንገድ ይምረጡ።',
+      campaignCardEyebrow: 'የተመረጠ ዘመቻ',
+      campaignCardTitle: 'ለአዲግራት ማህበረሰቦች የቤት እህል እና መሰረታዊ ምግብ ድጋፍ',
+      campaignMethod: 'የተመረጠ መንገድ',
+      campaignChannel: 'የክፍያ መንገድ',
+      campaignStatus: 'የዘመቻ ሁኔታ',
+      campaignStatusVal: 'አስቸኳይ የእርዳታ ጥሪ',
+      readinessEyebrow: 'የክፍያ ሁኔታ',
+      readinessChapa: 'Chapa (ETB + USD ካርዶች)',
+      readinessStripe: 'Stripe (GBP/EUR/CAD)',
+      readinessNote:
+        'ሁሉም ግብይቶች በይፋዊ አጋር ደረሰኞች በደህንነት ይረጋገጣሉ።',
+      modeLive: 'ንቁ',
+      modeTest: 'ማረጋገጫ',
+      modeChecking: 'በመፈተሽ ላይ…',
+      modeOptional: 'የሚደገፍ',
+      modeAwaitingChapa: 'አይገኝም',
+      promiseEyebrow: 'ቃል ኪዳናችን',
+      promiseTitle: 'እያንዳንዱ ልገሳ በግልፅ ጥበቃ እና በክፍት ተጠያቂነት የተደገፈ ነው።',
+      promiseLink: 'የተጠያቂነት እቅዳችንን ያንብቡ',
+      safeguards: [
+        'የተረጋገጠ ህጋዊ ተቀባይ',
+        'በጽሁፍ የተፈረመ የአጋርነት ስምምነት',
+        'የተፈቀደ የክፍያ አገልግሎት',
+        'ግልፅ የክፍያ እና የማስተላለፊያ መረጃ',
+        'ህዝባዊ የፋይናንስ ሪፖርት',
+      ],
+      returnSuccessTitle: (provider: string) =>
+        `ከ${provider === 'chapa' ? 'Chapa' : 'Stripe'} ክፍያ ተመልሰዋል`,
+      returnCancelledTitle: 'ክፍያ ተሰርዟል',
+      returnSuccessDesc:
+        'ከትግራይ ቤተሰቦች ጎን ስለቆሙ እናመሰግናለን። የልገሳ ማረጋገጫዎ እና ደረሰኝዎ በደህንነት እየተጠናቀቀ ነው።',
+      returnCancelledDesc:
+        'ዝግጁ በሆኑበት ጊዜ መጠኑን ወይም የክፍያ መንገዱን መቀየር ይችላሉ።',
+      dismissLabel: 'መልእክቱን ዝጋ',
+      handoffTitle: (provider: string, mode: string) =>
+        `ደህንነቱ የተጠበቀ የ${provider === 'chapa' ? 'Chapa' : 'Stripe'} ክፍያ ዝግጁ ነው (${mode})`,
+      handoffDesc: (total: string) =>
+        `ጠቅላላ: ${total}። ክፍያዎን በተረጋገጠው የአገልግሎት ገጽ ያጠናቅቁ።`,
+      handoffOpen: (provider: string) =>
+        `ደህንነቱ የተጠበቀ የ${provider === 'chapa' ? 'Chapa' : 'Stripe'} ክፍያ ክፈት`,
+    },
+    paymentPanel: {
+      heading: 'የክፍያ መንገድ ይምረጡ',
+      subheading: 'የሚገመተውን ክፍያ እና የክፍያ ደረጃዎችን ለማየት ከታች ይምረጡ።',
+      cards: 'ካርዶች',
+      compare: 'ያወዳድሩ',
+      colMethod: 'መንገድ',
+      colRecurring: 'ድግግሞሽ',
+      colFee: 'ግምታዊ ክፍያ',
+      colSettlement: 'ማስተላለፍ',
+      colStage: 'መንገድ',
+      supported: 'የሚደገፍ',
+      oneTime: 'አንድ ጊዜ',
+      settlement: 'ማስተላለፍ',
+      feeTitle: 'ግምታዊ የክፍያ ዝርዝር',
+      exampleGift: 'ልገሳ',
+      estFee: 'ግምታዊ የአገልግሎት ክፍያ',
+      estNet: 'ለአጋሩ የሚደርስ ግምት',
+      coverFeePrefix: 'ግምታዊ የአገልግሎት ክፍያውን ይሸፍኑ (+',
+      coverFeeSuffix: ') 100% ልገሳዎ በትግራይ ላሉ ቤተሰቦች እንዲደርስ',
+      howItWorks: 'እንዴት እንደሚሰራ',
+      safeguards: 'የለጋሾች ጥበቃ',
+      footerNote:
+        'ደህንነቱ የተጠበቀ ክፍያ በChapa (ETB እና USD ካርዶች) እና Stripe።',
+    },
+    mission: {
+      eyebrow: 'ተልእኮአችን',
+      title: 'እንክብካቤ፣ ክብር እና ተጠያቂነት።',
+      description:
+        'GoFund Tigray አስቸኳይ አለም አቀፍ እና የሀገር ውስጥ ልግስናን ከከባድ የምግብ እጥረት ጋር ከሚታገሉ ማህበረሰቦች ጋር በቀጥታ ያገናኛል።',
+      whoEyebrow: 'እኛ ማን ነን',
+      whoTitle: 'ግልፅ አላማ ያለው ዲጂታል ተነሳሽነት።',
+      whoDesc:
+        'በመላው ትግራይ ያሉ ቤተሰቦች አስቸኳይ የምግብ ቀውስ እያጋጠማቸው ነው። GoFund Tigray የዳያስፖራ እና የሀገር ውስጥ ደጋፊዎችን ከተጠያቂ አጋሮች ጋር በማገናኘት እርዳታ በፍጥነት እና በግልፅ እንዲደርስ ይሰራል።',
+      doTitle: 'ምን እንሰራለን',
+      doDesc:
+        'ሰዎች በአለም አቀፍ እና በሀገር ውስጥ የክፍያ መንገዶች አስቸኳይ የምግብ እርዳታ ዘመቻዎችን እንዲደግፉ እና ግልፅ ሪፖርቶችን እንዲከታተሉ ደህንነቱ የተጠበቀ መድረክ እናቀርባለን።',
+      principlesTitle: 'መርሆዎቻችን',
+      principles: [
+        {
+          title: 'ሰብአዊ ክብር',
+          desc: 'ሰዎች ወደ ገንዘብ ማሰባሰቢያ ምስል ወይም ቁጥር ብቻ አይወርዱም።',
+        },
+        {
+          title: 'ተጠያቂነት',
+          desc: 'ልገሳዎች እና የመርሃ ግብር ወጪዎች መከታተል የሚቻሉ መሆን አለባቸው።',
+        },
+        {
+          title: 'አጋርነት',
+          desc: 'የአካባቢ አቅም ካላቸው ብቁ ድርጅቶች ጋር መስራት።',
+        },
+        {
+          title: 'ታማኝነት',
+          desc: 'ስለ እያንዳንዱ የእርዳታ ጥረት ግልፅ እና የተረጋገጠ መረጃ ማጋራት።',
+        },
+      ],
+      commitTitle: 'ቃል ኪዳናችን',
+      commitDesc:
+        'እያንዳንዱ ዘመቻ በተጠያቂ የአጋር አቅርቦት፣ በተመሰጠረ ክፍያ እና በግልፅ የፋይናንስ ዕርቅ ላይ የተመሰረተ ነው።',
+    },
+    impact: {
+      eyebrow: 'ተፅዕኖአችን',
+      title: 'ተጠያቂ እና ተጨባጭ ውጤቶች።',
+      description:
+        'ከተግባሪ አጋሮቻችን ጋር በመተባበር የተረጋገጡ ውጤቶችን እንከታተላለን እና እናጋራለን።',
+      noticeTitle: 'የግልፅ ሪፖርት ቃል ኪዳን',
+      noticeDesc:
+        'እያንዳንዱ የዘመቻ ሪፖርት በቀጥታ ከተረጋገጡ የአጋር አቅርቦት ሰነዶች እና ከተስተካከሉ የባንክ ዝውውሮች ይዘጋጃል።',
+      listTitle: 'እያንዳንዱ የተረጋገጠ የዘመቻ ሪፖርት የሚያካትተው:',
+      items: [
+        'የተቀበልነው ገንዘብ እና የክፍያ ክፍያዎች',
+        'ወደ ተግባሪ አጋሮች የተላለፈ ገንዘብ',
+        'የተገዛ ምግብ እና መሰረታዊ ቁሳቁሶች',
+        'የማከፋፈያ ቦታዎች እና የሪፖርት ጊዜያት',
+        'በደህንነቱ የተጠበቀ ድምር የተረጋገጠ የተጠቃሚ ቤተሰቦች ብዛት',
+      ],
+    },
+    transparency: {
+      eyebrow: 'ግልፅነት',
+      badge: 'ክፍት ተጠያቂነት እና ሪፖርት',
+      title: 'እያንዳንዱ ልገሳ ተጠያቂ መሆን አለበት።',
+      description:
+        'ግልፅ የፋይናንስ ሰነዶች፣ የተረጋገጠ የአጋር ሪፖርት እና የተመሰጠረ ክፍያ እያንዳንዱን ደጋፊ እና ቤተሰብ ይጠብቃሉ።',
+      pillars: [
+        {
+          title: 'የፋይናንስ ሰነዶች',
+          desc: 'የክፍያ አገልግሎት ሰነዶችን፣ ክፍያዎችን፣ ደረሰኞችን እና የአጋር ዝውውሮችን ማስታረቅ።',
+        },
+        {
+          title: 'የአጋር ማረጋገጫ',
+          desc: 'ምዝገባን፣ ስልጣንን፣ የባንክ ባለቤትነትን እና የመርሃ ግብር አቅምን ማረጋገጥ።',
+        },
+        {
+          title: 'የማከፋፈል ማስረጃ',
+          desc: 'የተጠቃሚዎችን ደህንነት በመጠበቅ የአጋር ሪፖርቶችን እና ደጋፊ ማስረጃዎችን ማተም።',
+        },
+      ],
+      discloseEyebrow: 'ህዝባዊ ሪፖርት',
+      discloseTitle: 'ምን ይፋ እናደርጋለን',
+      disclosures: [
+        'የተቀባዩ ድርጅት ህጋዊ ስም እና የምዝገባ መረጃ።',
+        'የገንዘብ ማሰባሰብ አላማ፣ ግብ፣ ጊዜ እና ገደቦች።',
+        'የክፍያ ማስፈጸሚያ እና የምንዛሪ ክፍያዎች።',
+        'የተቀበለው፣ የተላለፈው፣ የወጣው እና የቀረው ገንዘብ።',
+        'የመርሃ ግብር እድገት እና በገለልተኛ አካል የሚመረመሩ ሪፖርቶች።',
+      ],
+      protectEyebrow: 'ግላዊነት እና ጥበቃ',
+      protectTitle: 'ምን እንጠብቃለን',
+      protectDesc:
+        'የለጋሾች ግላዊነት፣ ስሱ የተጠቃሚ መረጃዎች፣ ሰዎችን አደጋ ላይ ሊጥሉ የሚችሉ ትክክለኛ አድራሻዎች እና ያለ ፍቃድ የተጋሩ የግል መረጃዎች።',
+      gateTitle: 'የተመሰጠረ ክፍያ',
+      gateDesc:
+        'እያንዳንዱ ልገሳ ለደህንነትዎ በቀጥታ በተመሰጠሩ የChapa እና Stripe ገጾች ይፈጸማል።',
+      stdEyebrow: 'የአስተዳደር መስፈርቶች',
+      stdTitle: 'የተጠያቂነት እና የማረጋገጫ መስፈርቶች',
+      stdCta: 'ወደ ልገሳ ገጽ ይሂዱ',
+      checklist: [
+        'ህጋዊ ተቀባይ ድርጅትን መለየት እና ማረጋገጥ።',
+        'ሚናዎችን፣ የገንዘብ ጥበቃን፣ ክፍያዎችን እና ሪፖርትን የሚገልጽ የጽሁፍ ስምምነት መያዝ።',
+        'ድርጅቱ የታሰበውን ልገሳ ለመቀበል ፍቃድ እንዳለው ማረጋገጥ።',
+        'ደህንነቱ የተጠበቀ ክፍያ፣ ዕርቅ፣ የኦዲት ሰነዶች እና ህጋዊ ክትትልን መጠበቅ።',
+      ],
+    },
+    stories: {
+      eyebrow: 'ታሪኮች እና ዜናዎች',
+      title: 'በኃላፊነት ያዳምጡ፣ ይማሩ እና ያጋሩ።',
+      description: 'ዝማኔዎች በፍቃድ፣ በአውድ እና በአክብሮት የማህበረሰቦችን ድምጽ ያንጸባርቃሉ።',
+      cardTitle: 'ከእርዳታ ጥረታችን የተወሰዱ ታሪኮች',
+      cardDesc:
+        'የተረጋገጡ የአጋር ዝማኔዎችን፣ የመርሃ ግብር ስኬቶችን እና የማህበረሰብ አስተያየቶችን እናቀርባለን። ምስሎች እና የግል ታሪኮች በፍቃድ እና በጥንቃቄ ይጋራሉ።',
+      cta: 'የጥበቃ ቃል ኪዳኖቻችንን ያንብቡ',
+    },
+    volunteer: {
+      eyebrow: 'በጎ ፈቃደኛ ይሁኑ',
+      title: 'ክህሎትዎን ያምጡ። ጥረቱን ያጠናክሩ።',
+      description: 'ጊዜያቸውን፣ ሙያዊ ክህሎታቸውን ወይም የማህበረሰብ ግንኙነታቸውን ማበርከት የሚፈልጉ ሰዎችን በደስታ እንቀበላለን።',
+      heading: 'የበጎ ፈቃደኝነት ፍላጎት',
+      placeholder: 'ስለ ፍላጎትዎ እና ክህሎትዎ በአጭሩ ይንገሩን...',
+    },
+    fundraise: {
+      eyebrow: 'የማህበረሰብ ገንዘብ ማሰባሰብ',
+      title: 'ተጨማሪ ሰዎች እንዲሳተፉ ያግዙ።',
+      description:
+        'በማህበረሰብ የሚመራ የገንዘብ ማሰባሰብ ከብቁ ተቀባይ እና ግልፅ ጥበቃ ጋር ሲቀናጅ ግንዛቤን እና ትብብርን ይገነባል።',
+      noticeTitle: 'የገንዘብ ማሰባሰብ ከመጀመርዎ በፊት',
+      noticeDesc:
+        'እባክዎን መጀመሪያ ያግኙን። ተቀባይ አጋሩ፣ የገንዘብ አጠቃቀሙ፣ የመሰብሰቢያ መንገዱ እና መልእክቱ በጽሁፍ ከተስማማ በኋላ ፍቃድ እንሰጣለን።',
+      heading: 'የገንዘብ ማሰባሰብ ፍላጎት',
+      placeholder: 'ስለ ገንዘብ ማሰባሰብ ሀሳብዎ በአጭሩ ይንገሩን...',
+    },
+    contact: {
+      eyebrow: 'ያግኙን',
+      title: 'ይህንን በኃላፊነት እንገንባ።',
+      description: 'ከሰብአዊ ድርጅቶች፣ አጋሮች፣ በጎ ፈቃደኞች እና ደጋፊዎች መስማት እንፈልጋለን።',
+      heading: 'አጠቃላይ ጥያቄ',
+      placeholder: 'ስለ ጥያቄዎ በአጭሩ ይንገሩን...',
+    },
+    faqs: {
+      eyebrow: 'ተደጋጋሚ ጥያቄዎች',
+      title: 'ግልፅ መልሶች እምነትን ይገነባሉ።',
+      description:
+        'በደህንነት እንዴት እንደሚለግሱ እና ድጋፉ እንዴት ለትግራይ ቤተሰቦች እንደሚደርስ ማወቅ ያለብዎት ሁሉ።',
+      items: [
+        {
+          question: 'GoFund Tigray እንዴት ይሰራል?',
+          answer:
+            'GoFund Tigray አስቸኳይ አለም አቀፍ እና የሀገር ውስጥ ትብብርን በቀጥታ በትግራይ የምግብ እጥረት ከገጠማቸው ቤተሰቦች ጎን ከሚሰሩ ተጠያቂ አጋሮች ጋር ያገናኛል።',
+        },
+        {
+          question: 'እንዴት መለገስ እችላለሁ?',
+          answer:
+            'በአለም ዙሪያ ያሉ ደጋፊዎች በChapa (Visa እና Mastercard በUSD) ወይም በStripe (USD, GBP, EUR, CAD, Apple Pay, Google Pay) መለገስ ይችላሉ። በኢትዮጵያ ደግሞ በቴሌብር፣ CBE Birr፣ M-Pesa እና ባንኮች በETB መለገስ ይቻላል።',
+        },
+        {
+          question: 'የክፍያ መረጃዬ ደህንነቱ የተጠበቀ ነው?',
+          answer:
+            'አዎ። ሁሉም ልገሳዎች በቀጥታ በተመሰጠሩ የChapa ወይም Stripe የክፍያ ገጾች ይፈጸማሉ።',
+        },
+        {
+          question: 'ልገሳዎች የት እንደሚሄዱ እንዴት ታሳያላችሁ?',
+          answer:
+            'የተስተካከሉ የፋይናንስ ሪፖርቶችን፣ የክፍያ ክፍያዎችን፣ የአጋር ዝውውሮችን እና የተረጋገጡ የማከፋፈያ ዝማኔዎችን በደህንነቱ የተጠበቀ ድምር እናቀርባለን።',
+        },
+        {
+          question: 'የምግብ እርዳታውን ማን ያከፋፍላል?',
+          answer:
+            'የተረጋገጡ ሰብአዊ ድርጅቶች እና የእህል ግዢ እና የማህበረሰብ ስርጭት መረብ ያላቸው የአካባቢ አጋሮች እርዳታውን በቀጥታ ያከፋፍላሉ።',
+        },
+      ],
+    },
+    form: {
+      demoNote: 'መልእክትዎን ለGoFund Tigray ቡድን ያጋሩ።',
+      nameLabel: 'ስምዎ',
+      namePlaceholder: 'ሙሉ ስም',
+      emailLabel: 'ኢሜይል አድራሻ',
+      emailPlaceholder: 'you@domain.org',
+      messageLabel: 'እንዴት መርዳት ይፈልጋሉ?',
+      submit: 'ጥያቄ ይላኩ',
+      clear: 'ቅጹን አጽዳ',
+      status: (name: string) =>
+        `እናመሰግናለን ${name}። GoFund Tigrayን ስላገኙን እናደንቃለን።`,
     },
   },
 } as const;

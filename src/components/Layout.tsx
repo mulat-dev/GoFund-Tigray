@@ -1,8 +1,8 @@
-import { useState, type ReactNode } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Check, ChevronDown, Globe, Menu, X } from 'lucide-react';
 import type { NavigateFn, PageRoute } from '../types';
 import { StatusBadge } from './StatusBadge';
-import { useLanguage } from '../i18n/LanguageContext';
+import { useLanguage, type Language } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/translations';
 
 const BRAND_LOGO_LIGHT_SRC = '/assets/brand/gofund-tigray-logo.png';
@@ -24,38 +24,103 @@ function BrandLogo({
   );
 }
 
+const LANGUAGE_OPTIONS: { code: Language; short: string; label: string; sub: string }[] = [
+  { code: 'en', short: 'EN', label: 'English', sub: 'EN' },
+  { code: 'ti', short: 'ትግ', label: 'ትግርኛ', sub: 'Tigrinya' },
+  { code: 'am', short: 'አማ', label: 'አማርኛ', sub: 'Amharic' },
+];
+
 function LanguageToggle({ className = '' }: { className?: string }) {
   const { lang, setLang } = useLanguage();
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const current =
+    LANGUAGE_OPTIONS.find((opt) => opt.code === lang) ?? LANGUAGE_OPTIONS[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open]);
+
   return (
-    <div
-      role="group"
-      aria-label="Language"
-      className={`inline-flex items-center border border-light-outline-variant rounded-sm bg-light-surface-container-low/80 p-0.5 shrink-0 ${className}`}
-    >
+    <div ref={containerRef} className={`relative shrink-0 ${className}`}>
       <button
         type="button"
-        onClick={() => setLang('en')}
-        aria-pressed={lang === 'en'}
-        className={`px-2 py-1 rounded-[2px] font-label text-label-sm leading-none transition-colors duration-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-wine ${
-          lang === 'en'
-            ? 'bg-wine text-light-on-primary'
-            : 'text-light-on-surface-variant hover:text-wine'
-        }`}
+        onClick={() => setOpen((prev) => !prev)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`Change language (current: ${current.label})`}
+        className="inline-flex items-center gap-1.5 border border-light-outline-variant rounded-sm bg-light-surface-container-low/80 hover:border-wine/50 hover:text-wine px-2.5 py-2 text-light-on-surface transition-colors duration-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine"
       >
-        EN
+        <Globe className="w-4 h-4 text-wine shrink-0" aria-hidden="true" />
+        <span className="font-body text-label-sm leading-none">
+          {current.short}
+        </span>
+        <ChevronDown
+          className={`w-3.5 h-3.5 text-light-on-surface-variant shrink-0 transition-transform duration-state-change ${
+            open ? 'rotate-180' : ''
+          }`}
+          aria-hidden="true"
+        />
       </button>
-      <button
-        type="button"
-        onClick={() => setLang('ti')}
-        aria-pressed={lang === 'ti'}
-        className={`px-2 py-1 rounded-[2px] font-body text-label-sm leading-none transition-colors duration-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-wine ${
-          lang === 'ti'
-            ? 'bg-wine text-light-on-primary'
-            : 'text-light-on-surface-variant hover:text-wine'
-        }`}
-      >
-        ትግ
-      </button>
+
+      {open && (
+        <div
+          role="menu"
+          aria-label="Select language"
+          className="absolute right-0 mt-2 w-44 rounded-sm border border-light-outline-variant bg-cream shadow-lg py-1 z-30"
+        >
+          {LANGUAGE_OPTIONS.map((opt) => {
+            const active = opt.code === lang;
+            return (
+              <button
+                key={opt.code}
+                type="button"
+                role="menuitemradio"
+                aria-checked={active}
+                onClick={() => {
+                  setLang(opt.code);
+                  setOpen(false);
+                }}
+                className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-left transition-colors duration-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-wine ${
+                  active
+                    ? 'bg-light-surface-variant text-wine'
+                    : 'text-light-on-surface hover:bg-light-surface-container-low'
+                }`}
+              >
+                <span className="flex flex-col leading-tight">
+                  <span className="font-body text-label-md">{opt.label}</span>
+                  <span className="font-label text-[11px] text-light-on-surface-variant">
+                    {opt.sub}
+                  </span>
+                </span>
+                {active && (
+                  <Check className="w-4 h-4 text-wine shrink-0" aria-hidden="true" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
