@@ -45,7 +45,7 @@ export const ROUTE_PATHS: Record<PageRoute, string> = {
 export const DESIGN_IMAGES = {
   heroLandscape: '/src/assets/images/hero_tigray_field_1797694742668.jpg',
   splitCommunityCare:
-    '/src/assets/images/community_grain_care_1798374802984.jpg',
+    '/src/assets/images/community_shelter_editorial_1798376795819.jpg',
   campaignEasternTigray:
     '/src/assets/images/eastern_tigray_corridor_1798374803390.jpg',
 } as const;

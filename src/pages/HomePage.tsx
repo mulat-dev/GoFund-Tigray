@@ -207,9 +207,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="min-h-[320px] lg:min-h-[460px] bg-light-surface-container-high overflow-hidden">
           <ResilientImage
             src={DESIGN_IMAGES.splitCommunityCare}
-            alt="Community members and volunteers organizing grain sacks and fresh produce in a sunlit courtyard"
-            className="w-full h-full object-cover"
-            fallbackLabel="Community grain and produce coordination"
+            alt="Community members and families gathered together inside a shelter as an elder woman tends a small grain roasting stove"
+            className="w-full h-full object-cover object-center"
+            fallbackLabel="Community gathering and shared food support"
           />
         </div>
         <div className="flex items-center px-gutter-lg md:px-section py-section">
