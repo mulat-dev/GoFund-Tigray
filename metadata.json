@@ -1,0 +1,6 @@
+{
+  "name": "GoFund Tigray",
+  "description": "Together, We Can Feed Tigray. Connecting people who want to help with accountable humanitarian partners working alongside communities facing food insecurity.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

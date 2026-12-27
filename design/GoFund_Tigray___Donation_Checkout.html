@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoFund Tigray — Donation Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c2e8640e56e781da===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'wine': '#741F32',
+        'wine-dark': '#501624',
+        'announcement-bg': '#4E1928',
+        'gold': '#D9A441',
+        'gold-light': '#EDC778',
+        'cream': '#FBF8F2',
+        'sand': '#E9DFD0',
+        'ink-dark': '#241E1C',
+        'light-primary': '#56061D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#741F32',
+        'light-on-primary-container': '#FFECED',
+        'light-secondary': '#7D5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC55F',
+        'light-on-secondary-container': '#271900',
+        'light-tertiary': '#003019',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004929',
+        'light-on-tertiary-container': '#C1FFD4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F3',
+        'light-surface-dim': '#DCDAD4',
+        'light-surface-bright': '#FCF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3ED',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E5E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#F8DCDE',
+        'light-on-surface-variant': '#554244',
+        'light-outline': '#887274',
+        'light-outline-variant': '#DBC0C2',
+        'light-inverse-surface': '#31312D',
+        'light-inverse-on-surface': '#F3F0EA',
+        'light-inverse-primary': '#FFB2BB',
+        'dark-primary': '#FFB2BB',
+        'dark-on-primary': '#600F24',
+        'dark-primary-container': '#741F32',
+        'dark-on-primary-container': '#FFECED',
+        'dark-secondary': '#F5BD58',
+        'dark-on-secondary': '#422C00',
+        'dark-secondary-container': '#976A00',
+        'dark-on-secondary-container': '#FFF7F0',
+        'dark-tertiary': '#94D5AA',
+        'dark-on-tertiary': '#00391F',
+        'dark-tertiary-container': '#004929',
+        'dark-on-tertiary-container': '#C1FFD4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131410',
+        'dark-on-background': '#E5E2DC',
+        'dark-surface': '#131410',
+        'dark-surface-dim': '#131410',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353531',
+        'dark-on-surface': '#E5E2DC',
+        'dark-surface-variant': '#554244',
+        'dark-on-surface-variant': '#DBC0C2',
+        'dark-outline': '#A38B8D',
+        'dark-outline-variant': '#554244',
+        'dark-inverse-surface': '#E5E2DC',
+        'dark-inverse-on-surface': '#31312D',
+        'dark-inverse-primary': '#9D3F50',
+      },
+      borderRadius: {
+        'sm': '5px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Pre-Launch Announcement Bar -->
+    <div class="bg-announcement-bg text-light-on-primary text-center px-gutter-md py-2.5" role="region" aria-label="Pre-launch status">
+      <p class="font-body text-label-md text-light-on-primary" data-design-text-token="label-md">
+        A humanitarian initiative in development · Real donations are not being accepted yet
+      </p>
+    </div>
+
+    <!-- Sticky Site Header -->
+    <header class="sticky top-0 z-20 bg-cream/95 border-b border-light-outline-variant backdrop-blur-sm">
+      <div class="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin h-[76px] flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm text-wine whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine" aria-label="GoFund Tigray home">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-wine text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          </span>
+          <span class="font-body text-title-lg font-medium text-wine" data-design-text-token="title-lg">
+            GoFund <strong class="font-bold">Tigray</strong>
+          </span>
+        </a>
+
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm text-wine hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <nav id="primary-nav" class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary navigation">
+          <a href="../home/Home.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-wine transition-colors duration-state-change" data-design-text-token="body-sm">Home</a>
+          <a href="../home/Home.html#mission" class="font-body text-body-sm text-light-on-surface-variant hover:text-wine transition-colors duration-state-change" data-design-text-token="body-sm">Our mission</a>
+          <a href="../campaign-detail/CampaignDetail.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-wine transition-colors duration-state-change" data-design-text-token="body-sm">Campaigns</a>
+          <a href="../campaign-detail/CampaignDetail.html#reporting" class="font-body text-body-sm text-light-on-surface-variant hover:text-wine transition-colors duration-state-change" data-design-text-token="body-sm">Our impact</a>
+          <a href="../home/Home.html#stories" class="font-body text-body-sm text-light-on-surface-variant hover:text-wine transition-colors duration-state-change" data-design-text-token="body-sm">Stories</a>
+          <a href="#safeguards" class="font-body text-body-sm text-light-on-surface-variant hover:text-wine transition-colors duration-state-change" data-design-text-token="body-sm">Transparency</a>
+          <a href="#donate-preview" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-wine hover:bg-wine-dark text-light-on-primary rounded-sm px-gutter-md py-2.5 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Donate</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden bg-cream border-b border-light-outline-variant px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+        <a href="../home/Home.html" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Home</a>
+        <a href="../home/Home.html#mission" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Our mission</a>
+        <a href="../campaign-detail/CampaignDetail.html" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Campaigns</a>
+        <a href="../campaign-detail/CampaignDetail.html#reporting" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Our impact</a>
+        <a href="../home/Home.html#stories" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Stories</a>
+        <a href="#safeguards" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Transparency</a>
+        <a href="#donate-preview" class="inline-flex items-center justify-center bg-wine text-light-on-primary rounded-sm px-gutter-md py-3 font-body text-label-lg" data-design-text-token="label-lg">Donate</a>
+      </div>
+    </header>
+
+    <main id="donate-preview" class="flex-1">
+
+      <!-- Page Hero -->
+      <section class="bg-wine-dark text-light-on-primary py-section">
+        <div class="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin flex flex-col items-start gap-gutter-md">
+          <a href="../campaign-detail/CampaignDetail.html" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-gold-light hover:underline">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to Campaign Detail</span>
+          </a>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-gold-light" data-design-text-token="label-sm">
+              Donation information
+            </span>
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs rounded-full border border-dark-outline-variant bg-wine text-gold-light px-3 py-1">
+              <span class="w-2 h-2 rounded-full bg-gold-light" aria-hidden="true"></span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Non-transactional preview · Payments disabled</span>
+            </span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-primary max-w-3xl text-balance">
+            Your generosity deserves a trusted path.
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty" data-design-text-token="body-lg">
+            We are preparing local and international donation options. Real payments are intentionally disabled until legal and partner approvals are complete.
+          </p>
+        </div>
+      </section>
+
+      <!-- Main 2-Column Non-Transactional Checkout Preview -->
+      <section class="py-section md:py-section-lg bg-light-surface">
+        <div class="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Donation Preview Controls -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- COMPONENT: banner-info -->
+            <div role="region" aria-label="Pre-launch notice" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="flex items-start gap-gutter-md bg-light-surface-container-low border border-gold rounded p-gutter-lg">
+              <span class="material-symbols-outlined text-title-lg text-light-secondary shrink-0" aria-hidden="true">info</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Pre-launch notice</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  GoFund Tigray is not currently collecting money. Do not send funds to personal accounts or unofficial payment numbers claiming to represent this initiative.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                  Plan a future contribution
+                </h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  This is a non-transactional preview. No payment will be initiated and no donor details are collected.
+                </p>
+              </div>
+
+              <!-- Region Selection -->
+              <div class="flex flex-col gap-gutter-sm">
+                <label class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                  Where are you donating from?
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <button type="button" data-region="international" aria-pressed="true" class="region-btn flex items-center justify-center gap-gutter-sm rounded-sm border border-wine bg-light-surface-variant text-wine px-gutter-md py-3 font-body text-label-lg transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+                    <span data-design-text-token="label-lg">International</span>
+                  </button>
+                  <button type="button" data-region="local" aria-pressed="false" class="region-btn flex items-center justify-center gap-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low px-gutter-md py-3 font-body text-label-lg transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="label-lg">Ethiopia</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Contribution Frequency -->
+              <div class="flex flex-col gap-gutter-sm">
+                <label class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                  Contribution frequency
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <button type="button" data-frequency="One-time" aria-pressed="true" class="freq-btn flex items-center justify-center rounded-sm border border-wine bg-light-surface-variant text-wine px-gutter-md py-3 font-body text-label-lg transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">One-time</span>
+                  </button>
+                  <button type="button" data-frequency="Monthly (planned)" aria-pressed="false" class="freq-btn flex items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low px-gutter-md py-3 font-body text-label-lg transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Monthly (planned)</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Currency & Example Amount -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="currency-select" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                    Currency
+                  </label>
+                  <select id="currency-select" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface focus:border-wine focus:ring-wine">
+                    <option value="USD">USD</option>
+                    <option value="GBP">GBP</option>
+                    <option value="EUR">EUR</option>
+                    <option value="CAD">CAD</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                  <label for="custom-amount" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                    Or enter another amount
+                  </label>
+                  <input id="custom-amount" type="number" min="1" value="25" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-3 font-body text-body-md text-light-on-surface tabular-nums focus:border-wine focus:ring-wine">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <label class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                  Example amount
+                </label>
+                <div id="amount-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                  <button type="button" data-amount="10" class="amt-btn rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low py-3 font-body text-label-lg tabular-nums transition-colors duration-state-change">USD 10</button>
+                  <button type="button" data-amount="25" class="amt-btn rounded-sm border border-wine bg-light-surface-variant text-wine py-3 font-body text-label-lg tabular-nums transition-colors duration-state-change">USD 25</button>
+                  <button type="button" data-amount="50" class="amt-btn rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low py-3 font-body text-label-lg tabular-nums transition-colors duration-state-change">USD 50</button>
+                  <button type="button" data-amount="100" class="amt-btn rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low py-3 font-body text-label-lg tabular-nums transition-colors duration-state-change">USD 100</button>
+                </div>
+              </div>
+
+              <!-- Payment Methods Being Evaluated -->
+              <div class="bg-light-surface-container rounded p-gutter-lg flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
+                  Payment methods being evaluated
+                </h3>
+                <ul id="payment-methods-list" class="flex flex-col gap-gutter-xs list-disc pl-5 font-body text-body-sm text-light-on-surface-variant">
+                  <li data-design-text-token="body-sm">Visa / Mastercard through approved partner checkout</li>
+                  <li data-design-text-token="body-sm">Other methods confirmed by the partner</li>
+                </ul>
+                <p class="font-body text-body-sm text-light-on-surface-variant pt-gutter-xs text-pretty" data-design-text-token="body-sm">
+                  Final methods depend on the selected partner&#39;s eligibility, provider approval, settlement country and supported currencies.
+                </p>
+              </div>
+
+              <!-- Preview Summary & Disabled Action -->
+              <div class="pt-gutter-xs flex flex-col gap-gutter-sm border-t border-light-outline-variant">
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Preview selection</span>
+                  <span id="preview-summary" class="font-body text-label-lg text-wine tabular-nums" data-design-text-token="label-lg">
+                    USD 25 · One-time
+                  </span>
+                </div>
+
+                <!-- COMPONENT: button-primary-disabled -->
+                <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-highest text-light-on-surface-variant rounded-sm px-gutter-lg py-3.5 cursor-not-allowed opacity-75">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Payments not available yet</span>
+                </button>
+
+                <p class="font-body text-body-sm text-light-on-surface-variant text-center" data-design-text-token="body-sm">
+                  No payment form, card details, wallet details or bank details are requested on this page.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Sticky Safeguards & Campaign Context -->
+          <aside id="safeguards" class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col gap-gutter-md">
+
+            <!-- Selected Campaign Context Card -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-wine" data-design-text-token="label-sm">
+                Selected campaign blueprint
+              </span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+                Household Grain &amp; Essential Food Support for Adigrat Communities
+              </h3>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Partner status</span>
+                <span class="font-body text-label-md text-wine" data-design-text-token="label-md">Verification in progress</span>
+              </div>
+            </div>
+
+            <!-- Our Promise Card -->
+            <div class="bg-sand border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="font-label text-label-sm uppercase text-wine" data-design-text-token="label-sm">
+                Our promise
+              </span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface text-balance" data-design-text-token="headline-sm">
+                We will not launch payments until the right safeguards are in place.
+              </h3>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-wine shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm">Verified legal recipient</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-wine shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm">Written partner agreement</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-wine shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm">Approved payment provider</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-wine shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm">Clear fees and settlement information</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-wine shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm">Public financial reporting</span>
+                </li>
+              </ul>
+
+              <a href="../campaign-detail/CampaignDetail.html#accountability" class="pt-gutter-xs inline-flex items-center gap-gutter-sm font-body text-label-lg text-wine hover:text-wine-dark transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Read our accountability plan</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-ink-dark text-light-inverse-on-surface pt-section pb-gutter-lg">
+      <div class="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-md">
+            <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm text-light-on-primary whitespace-nowrap" aria-label="GoFund Tigray home">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-wine text-light-on-primary">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+              </span>
+              <span class="font-body text-title-lg font-medium text-light-on-primary" data-design-text-token="title-lg">
+                GoFund <strong class="font-bold">Tigray</strong>
+              </span>
+            </a>
+            <p class="font-body text-body-sm text-light-inverse-on-surface/80 max-w-xs text-pretty" data-design-text-token="body-sm">
+              A community-led digital initiative in development, seeking accountable partnerships to support people affected by food insecurity in Tigray.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-sm uppercase text-gold-light pb-gutter-xs" data-design-text-token="label-sm">Explore</h4>
+            <a href="../home/Home.html#mission" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Our mission</a>
+            <a href="../campaign-detail/CampaignDetail.html" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Campaigns</a>
+            <a href="../campaign-detail/CampaignDetail.html#reporting" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Our impact</a>
+            <a href="#safeguards" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Transparency</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-sm uppercase text-gold-light pb-gutter-xs" data-design-text-token="label-sm">Get involved</h4>
+            <a href="../home/Home.html#ways-to-help" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Volunteer</a>
+            <a href="../home/Home.html#ways-to-help" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Fundraise</a>
+            <a href="../home/Home.html#contact" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Contact</a>
+            <a href="#safeguards" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">FAQs</a>
+          </div>
+
+          <div class="flex flex-col items-start gap-gutter-md">
+            <h4 class="font-label text-label-sm uppercase text-gold-light" data-design-text-token="label-sm">Our commitment</h4>
+            <p class="font-body text-body-sm text-light-inverse-on-surface/80 text-pretty" data-design-text-token="body-sm">
+              Real payments remain disabled until legal, financial and partner approvals are complete.
+            </p>
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs rounded-full border border-dark-outline-variant bg-wine-dark px-3 py-1 text-gold-light">
+              <span class="w-2 h-2 rounded-full bg-gold-light" aria-hidden="true"></span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Pre-launch · No live fundraising</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-section pt-gutter-lg border-t border-dark-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm text-light-inverse-on-surface/70">
+          <span class="font-body text-label-md" data-design-text-token="label-md">© 2026 GoFund Tigray</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Humanity · Solidarity · Transparency</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var state = {
+        region: 'international',
+        currency: 'USD',
+        amount: '25',
+        frequency: 'One-time'
+      };
+
+      var regionBtns = document.querySelectorAll('.region-btn');
+      var freqBtns = document.querySelectorAll('.freq-btn');
+      var currencySelect = document.getElementById('currency-select');
+      var customAmount = document.getElementById('custom-amount');
+      var amountGrid = document.getElementById('amount-grid');
+      var methodsList = document.getElementById('payment-methods-list');
+      var previewSummary = document.getElementById('preview-summary');
+
+      var localMethods = [
+        'Telebirr / mobile money',
+        'Bank transfer',
+        'Eligible local payment gateway'
+      ];
+      var globalMethods = [
+        'Visa / Mastercard through approved partner checkout',
+        'Other methods confirmed by the partner'
+      ];
+
+      function updateSummary() {
+        if (previewSummary) {
+          previewSummary.textContent = state.currency + ' ' + (state.amount || '0') + ' · ' + state.frequency;
+        }
+      }
+
+      function renderAmounts() {
+        var presets = state.region === 'local' ? ['200', '500', '1000', '2000'] : ['10', '25', '50', '100'];
+        amountGrid.innerHTML = '';
+        presets.forEach(function (val) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-amount', val);
+          var isActive = state.amount === val;
+          btn.className = isActive
+            ? 'amt-btn rounded-sm border border-wine bg-light-surface-variant text-wine py-3 font-body text-label-lg tabular-nums transition-colors duration-state-change'
+            : 'amt-btn rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low py-3 font-body text-label-lg tabular-nums transition-colors duration-state-change';
+          btn.textContent = state.currency + ' ' + val;
+          btn.addEventListener('click', function () {
+            state.amount = val;
+            customAmount.value = val;
+            renderAmounts();
+            updateSummary();
+          });
+          amountGrid.appendChild(btn);
+        });
+      }
+
+      function renderMethods() {
+        var list = state.region === 'local' ? localMethods : globalMethods;
+        methodsList.innerHTML = '';
+        list.forEach(function (item) {
+          var li = document.createElement('li');
+          li.setAttribute('data-design-text-token', 'body-sm');
+          li.textContent = item;
+          methodsList.appendChild(li);
+        });
+      }
+
+      regionBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.region = btn.getAttribute('data-region');
+          regionBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'region-btn flex items-center justify-center gap-gutter-sm rounded-sm border border-wine bg-light-surface-variant text-wine px-gutter-md py-3 font-body text-label-lg transition-colors duration-state-change'
+              : 'region-btn flex items-center justify-center gap-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low px-gutter-md py-3 font-body text-label-lg transition-colors duration-state-change';
+          });
+          var currencies = state.region === 'local' ? ['ETB'] : ['USD', 'GBP', 'EUR', 'CAD'];
+          currencySelect.innerHTML = '';
+          currencies.forEach(function (c) {
+            var opt = document.createElement('option');
+            opt.value = c;
+            opt.textContent = c;
+            currencySelect.appendChild(opt);
+          });
+          state.currency = currencies[0];
+          state.amount = state.region === 'local' ? '500' : '25';
+          customAmount.value = state.amount;
+          renderAmounts();
+          renderMethods();
+          updateSummary();
+        });
+      });
+
+      freqBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.frequency = btn.getAttribute('data-frequency');
+          freqBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'freq-btn flex items-center justify-center rounded-sm border border-wine bg-light-surface-variant text-wine px-gutter-md py-3 font-body text-label-lg transition-colors duration-state-change'
+              : 'freq-btn flex items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low px-gutter-md py-3 font-body text-label-lg transition-colors duration-state-change';
+          });
+          updateSummary();
+        });
+      });
+
+      if (currencySelect) {
+        currencySelect.addEventListener('change', function () {
+          state.currency = currencySelect.value;
+          renderAmounts();
+          updateSummary();
+        });
+      }
+
+      if (customAmount) {
+        customAmount.addEventListener('input', function () {
+          state.amount = customAmount.value;
+          renderAmounts();
+          updateSummary();
+        });
+      }
+
+      renderAmounts();
+      updateSummary();
+    })();
+  </script>
+
+
+</body></html>

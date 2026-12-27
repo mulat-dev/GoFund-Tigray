@@ -1,0 +1,560 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoFund Tigray — Together, We Can Feed Tigray</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c2e8640e56e781da===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'wine': '#741F32',
+        'wine-dark': '#501624',
+        'announcement-bg': '#4E1928',
+        'gold': '#D9A441',
+        'gold-light': '#EDC778',
+        'cream': '#FBF8F2',
+        'sand': '#E9DFD0',
+        'ink-dark': '#241E1C',
+        'light-primary': '#56061D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#741F32',
+        'light-on-primary-container': '#FFECED',
+        'light-secondary': '#7D5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC55F',
+        'light-on-secondary-container': '#271900',
+        'light-tertiary': '#003019',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004929',
+        'light-on-tertiary-container': '#C1FFD4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F3',
+        'light-surface-dim': '#DCDAD4',
+        'light-surface-bright': '#FCF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3ED',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E5E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#F8DCDE',
+        'light-on-surface-variant': '#554244',
+        'light-outline': '#887274',
+        'light-outline-variant': '#DBC0C2',
+        'light-inverse-surface': '#31312D',
+        'light-inverse-on-surface': '#F3F0EA',
+        'light-inverse-primary': '#FFB2BB',
+        'dark-primary': '#FFB2BB',
+        'dark-on-primary': '#600F24',
+        'dark-primary-container': '#741F32',
+        'dark-on-primary-container': '#FFECED',
+        'dark-secondary': '#F5BD58',
+        'dark-on-secondary': '#422C00',
+        'dark-secondary-container': '#976A00',
+        'dark-on-secondary-container': '#FFF7F0',
+        'dark-tertiary': '#94D5AA',
+        'dark-on-tertiary': '#00391F',
+        'dark-tertiary-container': '#004929',
+        'dark-on-tertiary-container': '#C1FFD4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131410',
+        'dark-on-background': '#E5E2DC',
+        'dark-surface': '#131410',
+        'dark-surface-dim': '#131410',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353531',
+        'dark-on-surface': '#E5E2DC',
+        'dark-surface-variant': '#554244',
+        'dark-on-surface-variant': '#DBC0C2',
+        'dark-outline': '#A38B8D',
+        'dark-outline-variant': '#554244',
+        'dark-inverse-surface': '#E5E2DC',
+        'dark-inverse-on-surface': '#31312D',
+        'dark-inverse-primary': '#9D3F50',
+      },
+      borderRadius: {
+        'sm': '5px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Pre-Launch Announcement Bar -->
+    <div class="bg-announcement-bg text-light-on-primary text-center px-gutter-md py-2.5" role="region" aria-label="Pre-launch status">
+      <p class="font-body text-label-md text-light-on-primary" data-design-text-token="label-md">
+        A humanitarian initiative in development · Real donations are not being accepted yet
+      </p>
+    </div>
+
+    <!-- Sticky Site Header -->
+    <header class="sticky top-0 z-20 bg-cream/95 border-b border-light-outline-variant backdrop-blur-sm">
+      <div class="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin h-[76px] flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm text-wine whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine" aria-label="GoFund Tigray home">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-wine text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          </span>
+          <span class="font-body text-title-lg font-medium text-wine" data-design-text-token="title-lg">
+            GoFund <strong class="font-bold">Tigray</strong>
+          </span>
+        </a>
+
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm text-wine hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <nav id="primary-nav" class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary navigation">
+          <a href="#top" class="font-body text-body-sm font-bold text-wine" data-design-text-token="label-lg">Home</a>
+          <a href="#mission" class="font-body text-body-sm text-light-on-surface-variant hover:text-wine transition-colors duration-state-change" data-design-text-token="body-sm">Our mission</a>
+          <a href="#campaigns" class="font-body text-body-sm text-light-on-surface-variant hover:text-wine transition-colors duration-state-change" data-design-text-token="body-sm">Campaigns</a>
+          <a href="#impact" class="font-body text-body-sm text-light-on-surface-variant hover:text-wine transition-colors duration-state-change" data-design-text-token="body-sm">Our impact</a>
+          <a href="#stories" class="font-body text-body-sm text-light-on-surface-variant hover:text-wine transition-colors duration-state-change" data-design-text-token="body-sm">Stories</a>
+          <a href="#transparency" class="font-body text-body-sm text-light-on-surface-variant hover:text-wine transition-colors duration-state-change" data-design-text-token="body-sm">Transparency</a>
+          <a href="#ways-to-help" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-wine hover:bg-wine-dark text-light-on-primary rounded-sm px-gutter-md py-2.5 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Donate</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden bg-cream border-b border-light-outline-variant px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+        <a href="#top" class="font-body text-body-md font-bold text-wine" data-design-text-token="label-lg">Home</a>
+        <a href="#mission" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Our mission</a>
+        <a href="#campaigns" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Campaigns</a>
+        <a href="#impact" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Our impact</a>
+        <a href="#stories" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Stories</a>
+        <a href="#transparency" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Transparency</a>
+        <a href="#ways-to-help" class="inline-flex items-center justify-center bg-wine text-light-on-primary rounded-sm px-gutter-md py-3 font-body text-label-lg" data-design-text-token="label-lg">Donate</a>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="relative min-h-[620px] flex items-center bg-ink-dark overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEGHaVKPibdpbrDS-z_n9z8kr3-B3BRYvvJMErEYIVQGzPTKjtfw5-ID6aM1MbRzCKIM-R2sH4Kuiv283efiOIBpEqpydUVmR04zc93gKq5RkInMv40QZP8F66Y8sRK2wxz3L-2nR9uAT3od1CjrVV9i6vKHkHi-JNTF_4ZjaaXOfyzKVgkZwmcTtX2erwbqfWnj1w5MCDD_-PewG41TgBVOmTf-_h17sY5cI8Ej-FMHdQ1P3MDLqTt4ML5K9XKQ" alt="Terraced highlands and rural farmland in Tigray at golden hour" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="92e2b81a3170457d===../../images/hero_tigray_landscape.jpg">
+        <div class="absolute inset-0 bg-gradient-to-r from-ink-dark/90 via-wine-dark/75 to-ink-dark/25" aria-hidden="true"></div>
+
+        <div class="relative z-10 w-full max-w-[1160px] mx-auto px-gutter-md md:px-page-margin py-section">
+          <div class="max-w-2xl flex flex-col items-start gap-gutter-lg">
+            <span class="font-label text-label-sm uppercase text-gold-light" data-design-text-token="label-sm">
+              A community of care
+            </span>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
+              Together, We Can<br><em class="not-italic text-gold-light">Feed Tigray.</em>
+            </h1>
+
+            <p class="font-body text-body-lg text-light-inverse-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+              Connecting people who want to help with accountable humanitarian partners working alongside communities facing food insecurity.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-xs">
+              <!-- COMPONENT: button-primary-gold -->
+              <a href="#ways-to-help" data-component-id="button-primary-gold" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-gold hover:bg-gold-light text-ink-dark rounded-sm px-gutter-lg py-3.5 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Explore how to help</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#mission" class="font-body text-label-lg text-light-on-primary hover:text-gold-light transition-colors duration-state-change underline-offset-4 hover:underline" data-design-text-token="label-lg">
+                Discover our mission
+              </a>
+            </div>
+
+            <div class="pt-gutter-lg flex items-center gap-gutter-sm text-light-inverse-on-surface">
+              <span class="w-2 h-2 rounded-full bg-gold-light shrink-0" aria-hidden="true"></span>
+              <span class="font-body text-body-sm text-light-inverse-on-surface" data-design-text-token="body-sm">
+                Building a trusted path from generosity to meaningful support
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Strip -->
+      <section class="bg-sand border-b border-light-outline-variant" aria-label="Core commitments">
+        <div class="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin py-gutter-md">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md text-wine shrink-0" aria-hidden="true">favorite</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">People first</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md text-wine shrink-0" aria-hidden="true">verified</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Accountable partnerships</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md text-wine shrink-0" aria-hidden="true">analytics</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Transparent reporting</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md text-wine shrink-0" aria-hidden="true">home_health</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Community dignity</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why This Matters Section -->
+      <section id="mission" class="py-section md:py-section-lg bg-light-surface">
+        <div class="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm uppercase text-wine" data-design-text-token="label-sm">
+              Why this matters
+            </span>
+            <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Solidarity should lead to meaningful support.
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              Food insecurity affects families in complex ways. Our aim is to help supporters contribute through trusted organizations, with clear information about how assistance is delivered.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-wine">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Food assistance</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Support carefully verified food and essential-needs programmes delivered by qualified partners.
+                </p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-wine">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Community partnership</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Work with organizations that understand local needs and respect the dignity of the people they serve.
+                </p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-wine">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Open accountability</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Publish understandable updates about funds received, programme costs and verified results.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Split Feature Section -->
+      <section id="transparency" class="grid grid-cols-1 lg:grid-cols-2 bg-sand">
+        <div class="min-h-[320px] lg:min-h-[460px] bg-light-surface-container-high overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFox9ewqmobRhYIE7rtBd2UAeLeFNcwgtjdcBmo9GYs2NO-J8OVqEN1zddgnjvuKsBUwF7FutrCL9GQVPUT-XrqH0SiiuVbEziAdjZyrmBIT09ZW3ea7uE0o8HWEPOZgjaDQIMTLXmgjMUkhoT9IQWRp0066UYcdBTlGVjKm8Bvc1EGHc1czoy22Q9JzuhUMh25IOD-x6EilAmPHWikfqwL5cJDGr10_unP-gI0ECJhwnCdwMXE-3_vMEtyb99" alt="Community members and volunteers organizing grain sacks and fresh produce in a sunlit courtyard" class="w-full h-full object-cover" data-stitch-original-src="1bdef4a57fd381c2===../../images/split_community_care.jpg">
+        </div>
+        <div class="flex items-center px-gutter-lg md:px-section py-section">
+          <div class="max-w-lg flex flex-col items-start gap-gutter-md">
+            <span class="font-label text-label-sm uppercase text-wine" data-design-text-token="label-sm">
+              A careful approach
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Trust is part of the help.
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              GoFund Tigray is being developed as a digital fundraising and communication platform in partnership with an established, eligible humanitarian organization.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Before accepting donations, we will confirm the legal recipient, payment arrangements, distribution partner and reporting process.
+            </p>
+            <a href="#ways-to-help" class="pt-gutter-xs inline-flex items-center gap-gutter-sm font-body text-label-lg text-wine hover:text-wine-dark transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">How accountability will work</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ways To Take Part Section -->
+      <section id="ways-to-help" class="py-section md:py-section-lg bg-light-surface">
+        <div class="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-md">
+            <span class="font-label text-label-sm uppercase text-wine" data-design-text-token="label-sm">
+              Ways to take part
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              There is more than one way to help.
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              Whether you are in Ethiopia or abroad, you can help build a responsible response.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-transparent border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-wine">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span>
+                </div>
+                <header>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Support a campaign</h3>
+                </header>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Explore how local and international giving will work once an eligible partner is confirmed.
+                </p>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#campaigns" class="inline-flex items-center gap-gutter-sm text-wine hover:text-wine-dark font-body text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Donation information</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-transparent border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-wine">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volunteer_activism</span>
+                </div>
+                <header>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Volunteer your skills</h3>
+                </header>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Contribute time, professional skills or community connections to the initiative.
+                </p>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#contact" class="inline-flex items-center gap-gutter-sm text-wine hover:text-wine-dark font-body text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Become a volunteer</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-transparent border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-wine">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+                </div>
+                <header>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Start a fundraiser</h3>
+                </header>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Help raise awareness and organize a community-led fundraising effort with appropriate approvals.
+                </p>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#contact" class="inline-flex items-center gap-gutter-sm text-wine hover:text-wine-dark font-body text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Fundraising information</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing CTA Band -->
+      <section id="contact" class="bg-wine text-light-on-primary py-section">
+        <div class="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-lg">
+          <div class="max-w-xl flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-gold-light" data-design-text-token="label-sm">
+              Be part of the effort
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">
+              Compassion grows when we act together.
+            </h2>
+            <p class="font-body text-body-md text-light-on-primary-container text-pretty" data-design-text-token="body-md">
+              Help us build a transparent and responsible way to support communities.
+            </p>
+          </div>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="#footer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-cream hover:bg-sand text-wine rounded-sm px-gutter-lg py-3.5 shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Connect with us</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-ink-dark text-light-inverse-on-surface pt-section pb-gutter-lg">
+      <div class="max-w-[1160px] mx-auto px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-md">
+            <a href="#top" class="inline-flex items-center gap-gutter-sm text-light-on-primary whitespace-nowrap" aria-label="GoFund Tigray home">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-wine text-light-on-primary">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+              </span>
+              <span class="font-body text-title-lg font-medium text-light-on-primary" data-design-text-token="title-lg">
+                GoFund <strong class="font-bold">Tigray</strong>
+              </span>
+            </a>
+            <p class="font-body text-body-sm text-light-inverse-on-surface/80 max-w-xs text-pretty" data-design-text-token="body-sm">
+              A community-led digital initiative in development, seeking accountable partnerships to support people affected by food insecurity in Tigray.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-sm uppercase text-gold-light pb-gutter-xs" data-design-text-token="label-sm">Explore</h4>
+            <a href="#mission" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Our mission</a>
+            <a href="#campaigns" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Campaigns</a>
+            <a href="#impact" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Our impact</a>
+            <a href="#transparency" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Transparency</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-sm uppercase text-gold-light pb-gutter-xs" data-design-text-token="label-sm">Get involved</h4>
+            <a href="#ways-to-help" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Volunteer</a>
+            <a href="#ways-to-help" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Fundraise</a>
+            <a href="#contact" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">Contact</a>
+            <a href="#transparency" class="font-body text-body-sm text-light-inverse-on-surface/80 hover:text-gold-light transition-colors duration-state-change" data-design-text-token="body-sm">FAQs</a>
+          </div>
+
+          <div class="flex flex-col items-start gap-gutter-md">
+            <h4 class="font-label text-label-sm uppercase text-gold-light" data-design-text-token="label-sm">Our commitment</h4>
+            <p class="font-body text-body-sm text-light-inverse-on-surface/80 text-pretty" data-design-text-token="body-sm">
+              Real payments remain disabled until legal, financial and partner approvals are complete.
+            </p>
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs rounded-full border border-dark-outline-variant bg-wine-dark px-3 py-1 text-gold-light">
+              <span class="w-2 h-2 rounded-full bg-gold-light" aria-hidden="true"></span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Pre-launch · No live fundraising</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-section pt-gutter-lg border-t border-dark-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm text-light-inverse-on-surface/70">
+          <span class="font-body text-label-md" data-design-text-token="label-md">© 2026 GoFund Tigray</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Humanity · Solidarity · Transparency</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
