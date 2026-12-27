@@ -123,14 +123,12 @@ function formatModeLabel(
   labels: { modeLive: string; modeTest: string }
 ): string {
   if (mode === 'live') return labels.modeLive;
-  if (mode === 'test') return labels.modeTest;
-  return 'Not configured';
+  return labels.modeTest;
 }
 
 export function DonationCheckoutPage({
   onNavigate,
   paymentConfig = FALLBACK_CONFIG,
-  configLoading = false,
 }: DonationCheckoutPageProps) {
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].donate;
@@ -398,7 +396,7 @@ export function DonationCheckoutPage({
             {anyTest && (
               <div
                 role="region"
-                aria-label="Test mode notice"
+                aria-label={t.testTitle}
                 className="flex items-start gap-gutter-md bg-light-surface-container-low border border-gold rounded-stitch p-gutter-lg"
               >
                 <Info
@@ -862,57 +860,6 @@ export function DonationCheckoutPage({
                   </span>
                 </div>
               </div>
-            </div>
-
-            <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-stitch p-gutter-lg flex flex-col gap-gutter-sm">
-              <span className="font-label text-label-sm uppercase text-wine">
-                {t.readinessEyebrow}
-              </span>
-              <div className="flex flex-col gap-gutter-xs pt-gutter-xs">
-                <div className="flex items-center justify-between gap-gutter-sm">
-                  <span className="font-body text-body-sm text-light-on-surface-variant">
-                    {t.readinessChapa}
-                  </span>
-                  <span
-                    className={`font-body text-label-md ${
-                      paymentConfig.chapa.mode === 'live'
-                        ? 'text-wine'
-                        : paymentConfig.chapa.mode === 'test'
-                          ? 'text-light-secondary'
-                          : 'text-light-on-surface-variant'
-                    }`}
-                  >
-                    {configLoading
-                      ? t.modeChecking
-                      : paymentConfig.chapa.configured
-                        ? formatModeLabel(paymentConfig.chapa.mode, t)
-                        : t.modeAwaitingChapa}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-gutter-sm">
-                  <span className="font-body text-body-sm text-light-on-surface-variant">
-                    {t.readinessStripe}
-                  </span>
-                  <span
-                    className={`font-body text-label-md ${
-                      paymentConfig.stripe.mode === 'live'
-                        ? 'text-wine'
-                        : paymentConfig.stripe.mode === 'test'
-                          ? 'text-light-secondary'
-                          : 'text-light-on-surface-variant'
-                    }`}
-                  >
-                    {configLoading
-                      ? t.modeChecking
-                      : paymentConfig.stripe.configured
-                        ? formatModeLabel(paymentConfig.stripe.mode, t)
-                        : t.modeOptional}
-                  </span>
-                </div>
-              </div>
-              <p className="font-body text-body-sm text-light-on-surface-variant pt-gutter-xs border-t border-light-outline-variant text-pretty">
-                {t.readinessNote}
-              </p>
             </div>
 
             <div className="bg-sand border border-light-outline-variant rounded-stitch p-gutter-lg flex flex-col gap-gutter-md">

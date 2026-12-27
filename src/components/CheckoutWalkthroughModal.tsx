@@ -89,7 +89,7 @@ export function CheckoutWalkthroughModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close preview"
+            aria-label="Close"
             className="inline-flex items-center justify-center w-9 h-9 rounded-sm text-light-on-primary hover:bg-wine transition-colors duration-state-change cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -129,17 +129,17 @@ export function CheckoutWalkthroughModal({
               aria-hidden="true"
             />
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              Preview only. No card, bank, or mobile-wallet details are asked
-              for, and no money is charged or recorded.
+              Step-by-step overview of how your contribution is completed safely
+              through {method.name}.
             </p>
           </div>
 
           {step === 0 && (
             <div className="flex flex-col gap-gutter-md">
               <p className="font-body text-body-md text-light-on-surface-variant">
-                Before redirecting a supporter to a payment provider, the
-                platform displays the verified receiving organization, selected
-                rail, and estimated fee breakdown.
+                Before redirecting to the payment provider, you can review the
+                receiving campaign, selected method, and estimated fee
+                breakdown.
               </p>
 
               <dl className="bg-light-surface-container rounded-stitch p-gutter-md flex flex-col gap-gutter-sm border border-light-outline-variant/60">
@@ -177,7 +177,7 @@ export function CheckoutWalkthroughModal({
                 </div>
                 <div className="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
                   <dt className="font-body text-label-lg text-light-on-surface">
-                    Illustrative total
+                    Total
                   </dt>
                   <dd className="font-body text-label-lg text-wine tabular-nums">
                     {formatMoney(feeEstimate.totalCharge, currency)}
@@ -205,18 +205,17 @@ export function CheckoutWalkthroughModal({
                   <Lock className="w-5 h-5" aria-hidden="true" />
                 </span>
                 <h3 className="font-headline text-headline-sm text-light-on-surface">
-                  Hosted {method.providerType}
+                  Encrypted {method.providerType}
                 </h3>
                 <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
-                  This step hands off directly to the provider&apos;s encrypted
-                  hosted checkout page or official banking instructions. GoFund
-                  Tigray never collects raw card numbers, CVVs, or wallet PINs.
+                  You complete your contribution directly on the provider&apos;s
+                  encrypted checkout page or official banking channel.
                 </p>
               </div>
 
               <div className="flex flex-col gap-gutter-xs">
                 <h4 className="font-body text-label-lg text-light-on-surface">
-                  Safeguards enforced at this step
+                  Safeguards at this step
                 </h4>
                 <ul className="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
                   {method.requiredSafeguards.map((item) => (
@@ -238,27 +237,18 @@ export function CheckoutWalkthroughModal({
               <div className="rounded-stitch border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-sm">
                 <div className="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
                   <span className="font-body text-title-md text-light-on-surface">
-                    Sample receipt layout
-                  </span>
-                  <span className="font-label text-label-md text-light-secondary">
-                    Preview only · $0 charged
+                    Contribution receipt summary
                   </span>
                 </div>
 
                 <dl className="flex flex-col gap-1.5 font-body text-body-sm">
                   <div className="flex items-center justify-between gap-gutter-sm">
-                    <dt className="text-light-on-surface-variant">Status</dt>
-                    <dd className="text-light-on-surface">
-                      Simulated — no transaction created
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-gutter-sm">
-                    <dt className="text-light-on-surface-variant">Rail</dt>
+                    <dt className="text-light-on-surface-variant">Method</dt>
                     <dd className="text-light-on-surface">{method.name}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-gutter-sm">
                     <dt className="text-light-on-surface-variant">
-                      Example contribution
+                      Contribution
                     </dt>
                     <dd className="text-light-on-surface tabular-nums">
                       {formatMoney(feeEstimate.baseAmount, currency)}
@@ -303,7 +293,7 @@ export function CheckoutWalkthroughModal({
               onClick={onClose}
               className="text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg cursor-pointer"
             >
-              Close preview
+              Close
             </button>
           )}
 

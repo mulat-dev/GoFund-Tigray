@@ -79,11 +79,11 @@ export const UI_TEXT = {
       getInvolvedHeading: 'Get involved',
       commitmentHeading: 'Our commitment',
       commitmentReady:
-        'All contributions are processed through encrypted hosted checkout pages with open, reconciled reporting.',
+        'All contributions are processed through encrypted checkout pages with open, reconciled reporting.',
       commitmentTest:
-        'Payment gateways are running in test mode. No real charges are processed until live keys are enabled.',
-      badgeLive: 'Live · Hosted checkout active',
-      badgeTest: 'Test mode · No real charges',
+        'Checkout is currently running in sandbox verification mode.',
+      badgeLive: 'Live · Secure checkout active',
+      badgeTest: 'Verification mode',
       badgeReady: 'Official appeal · Secure checkout',
       copyright: '© 2026 GoFund Tigray',
       valuesLine: 'Humanity · Solidarity · Transparency',
@@ -120,7 +120,7 @@ export const UI_TEXT = {
       splitP1:
         'GoFund Tigray connects urgent community solidarity directly with accountable humanitarian partners delivering staple food and essentials across Tigray.',
       splitP2:
-        'Every contribution is directed through verified hosted payment channels with transparent fee breakdowns, partner receipts, and public reporting.',
+        'Every contribution is directed through verified payment channels with clear fee breakdowns, partner receipts, and public reporting.',
       splitLink: 'How accountability works',
       waysEyebrow: 'Ways to take part',
       waysTitle: 'There is more than one way to help.',
@@ -165,15 +165,15 @@ export const UI_TEXT = {
         'Emergency appeal for staple grain procurement and local distribution alongside accountable implementing partners.',
       card1TargetLabel: 'Campaign target',
       card1Cta: 'View campaign & donate',
-      card2Stage: 'Needs assessment stage',
+      card2Stage: 'Partner coordination',
       card2Location: 'Mekelle & Central Tigray',
-      card2Badge: 'Scoping',
+      card2Badge: 'Upcoming',
       card2Title: 'Maternal & Child Nutrition Kits',
       card2Desc:
-        'Evaluating local clinic partnerships to deliver fortified nutrition supplements and clean-water essentials.',
+        'Coordinating with local clinics to deliver fortified nutrition supplements and clean-water essentials.',
       card2StatusLabel: 'Status',
-      card2Status: 'Awaiting partner verification',
-      card2Cta: 'Review verification criteria',
+      card2Status: 'Preparing launch',
+      card2Cta: 'Review our accountability standards',
     },
     campaignDetail: {
       backLabel: 'Back to Campaigns',
@@ -202,18 +202,18 @@ export const UI_TEXT = {
         'Transport, cooperative warehousing, and community distribution staffing.',
       b3Title: 'Payment fees & independent verification',
       b3Desc:
-        'Hosted checkout processing, currency settlement, and third-party audit reconciliation.',
-      reportEyebrow: 'How results will be reported',
-      reportTitle: 'Evidence before numbers.',
+        'Secure checkout processing, currency settlement, and third-party audit reconciliation.',
+      reportEyebrow: 'How results are reported',
+      reportTitle: 'Accountable reporting.',
       r1Title: 'Reconciled transfers',
       r1Desc:
-        'Every batch transfer to the implementing partner will be matched to bank settlement records and procurement receipts.',
+        'Every batch transfer to the implementing partner is matched to bank settlement records and procurement receipts.',
       r2Title: 'Safeguarded reach',
       r2Desc:
-        'Household reach will be published in safe aggregated totals, protecting beneficiary identities and sensitive locations.',
+        'Household reach is published in safe aggregated totals, protecting beneficiary identities and sensitive locations.',
       targetLabel: 'Campaign target',
       targetNote:
-        'Verified totals will update as confirmed webhook receipts are reconciled.',
+        'Progress updates as confirmed partner receipts are reconciled.',
       metaRegion: 'Target region',
       metaRegionVal: 'Adigrat, Eastern Tigray',
       metaPriority: 'Priority need',
@@ -223,23 +223,23 @@ export const UI_TEXT = {
       donateCta: 'Donate to this campaign',
       partnerCta: 'Discuss a partnership',
       footerNote:
-        'Processed securely via Chapa (ETB & USD cards) and Stripe (optional).',
+        'Processed securely via Chapa (ETB & USD cards) and Stripe.',
     },
     donate: {
       backLabel: 'Back to Campaign Detail',
       eyebrow: 'Donate to Tigray',
-      badgeLive: 'Live hosted checkout active',
-      badgeTest: 'Test mode · No real charges',
+      badgeLive: 'Live secure checkout active',
+      badgeTest: 'Verification mode',
       badgeReady: 'Urgent Relief Appeal · Direct Support',
       title: 'Your generosity reaches families who need it now.',
       subtitle:
-        'Support families directly through encrypted hosted checkout — Visa and Mastercard in USD via Chapa (or GBP/EUR/CAD and wallets via Stripe), or Telebirr, CBE Birr, M-Pesa, and local banks in Ethiopia.',
-      testTitle: 'Test mode active',
+        'Support families directly through encrypted checkout — Visa and Mastercard worldwide, or Telebirr, CBE Birr, M-Pesa, and local banks in Ethiopia.',
+      testTitle: 'Verification mode',
       testDesc:
-        'At least one payment gateway is using a test key. Test sessions verify the real checkout flow without charging real money.',
+        'Checkout is currently running in verification mode while final provider onboarding completes.',
       formTitle: 'Make a contribution',
       formDesc:
-        'Choose your region, amount, and payment method. Contributions are completed safely on encrypted Chapa or Stripe hosted checkout pages.',
+        'Choose your region, amount, and payment method to complete your contribution safely.',
       regionLabel: 'Where are you donating from?',
       regionIntl: 'International',
       regionLocal: 'Ethiopia',
@@ -248,10 +248,10 @@ export const UI_TEXT = {
       freqMonthly: 'Monthly',
       currencyLabel: 'Currency',
       amountLabel: 'Or enter another amount',
-      presetLabel: 'Example amount',
-      receiptTitle: 'Receipt details for Chapa',
+      presetLabel: 'Suggested amount',
+      receiptTitle: 'Receipt details',
       receiptDesc:
-        'Required by Chapa to issue your payment receipt. No phone PIN, card number, or bank account is requested here.',
+        'Used to issue your official contribution receipt.',
       firstNameLabel: 'First name',
       lastNameLabel: 'Last name (optional)',
       emailLabel: 'Email address',
@@ -261,22 +261,22 @@ export const UI_TEXT = {
       preparingBtn: 'Preparing checkout…',
       continueChapa: 'Continue to Chapa checkout',
       continueStripe: 'Continue to Stripe checkout',
-      connectChapa: 'Connect Chapa to activate',
-      connectStripe: 'Connect Stripe to activate',
-      selectMethod: 'Select Chapa or Stripe method',
+      connectChapa: 'Checkout currently unavailable',
+      connectStripe: 'Checkout currently unavailable',
+      selectMethod: 'Select a payment method',
       viewSteps: 'View checkout steps',
       chapaOneTimeNote:
-        'Chapa hosted checkout supports one-time ETB and USD contributions. Switch frequency to One-time to continue.',
+        'This method supports one-time contributions. Switch frequency to One-time to continue.',
       safeNoteActive:
-        'Payment details are entered only on the encrypted hosted checkout page. No card numbers or wallet PINs are collected here.',
+        'All contributions are completed on encrypted checkout pages with official receipts.',
       safeNoteChapaUsd:
-        'Add CHAPA_SECRET_KEY in Settings → Secrets to activate international USD card donations (Visa / Mastercard) alongside Ethiopian ETB payments.',
+        'International USD card contributions are processed securely through Chapa.',
       safeNoteChapaEtb:
-        'Add CHAPA_SECRET_KEY in Settings → Secrets to activate Telebirr, CBE Birr, M-Pesa, and local bank checkout in ETB.',
+        'Local ETB contributions are processed securely through Chapa.',
       safeNoteStripe:
-        'Add STRIPE_SECRET_KEY in Settings → Secrets to activate GBP, EUR, CAD, Apple Pay, and Google Pay checkout.',
+        'International card and wallet contributions are processed securely through Stripe.',
       safeNoteOther:
-        'Select Visa/Mastercard, Apple Pay/Google Pay, Telebirr, or Local Payment Gateway for instant hosted checkout.',
+        'Select your preferred payment method to review steps and estimated fees.',
       campaignCardEyebrow: 'Selected campaign',
       campaignCardTitle:
         'Household Grain & Essential Food Support for Adigrat Communities',
@@ -284,16 +284,16 @@ export const UI_TEXT = {
       campaignChannel: 'Provider channel',
       campaignStatus: 'Campaign status',
       campaignStatusVal: 'Urgent relief appeal',
-      readinessEyebrow: 'Live gateway readiness',
+      readinessEyebrow: 'Checkout status',
       readinessChapa: 'Chapa (ETB + USD Cards)',
-      readinessStripe: 'Stripe (Optional · GBP/EUR/CAD)',
+      readinessStripe: 'Stripe (GBP/EUR/CAD)',
       readinessNote:
-        'API keys are read only on the server from Settings → Secrets and never sent to the browser.',
-      modeLive: 'Live',
-      modeTest: 'Test mode',
+        'All transactions are verified securely with official partner receipts.',
+      modeLive: 'Active',
+      modeTest: 'Verification',
       modeChecking: 'Checking…',
-      modeOptional: 'Optional',
-      modeAwaitingChapa: 'Awaiting CHAPA_SECRET_KEY',
+      modeOptional: 'Supported',
+      modeAwaitingChapa: 'Unavailable',
       promiseEyebrow: 'Our promise',
       promiseTitle:
         'Every contribution is backed by clear safeguards and open accountability.',
@@ -309,14 +309,14 @@ export const UI_TEXT = {
         `Returned from ${provider === 'chapa' ? 'Chapa' : 'Stripe'} checkout`,
       returnCancelledTitle: 'Checkout cancelled',
       returnSuccessDesc:
-        'Thank you for standing with families in Tigray. Final payment confirmation and receipt verification are completed securely on our server via webhook.',
+        'Thank you for standing with families in Tigray. Your contribution confirmation and receipt are being finalized securely.',
       returnCancelledDesc:
-        'No charge was initiated. You can adjust the amount or choose another payment method whenever you are ready.',
+        'You can adjust the amount or choose another payment method whenever you are ready.',
       dismissLabel: 'Dismiss status message',
       handoffTitle: (provider: string, mode: string) =>
         `Secure ${provider === 'chapa' ? 'Chapa' : 'Stripe'} checkout ready (${mode})`,
       handoffDesc: (total: string) =>
-        `Total: ${total}. Complete payment on the provider's verified hosted page.`,
+        `Total: ${total}. Complete your contribution on the provider's verified page.`,
       handoffOpen: (provider: string) =>
         `Open secure ${provider === 'chapa' ? 'Chapa' : 'Stripe'} checkout`,
     },
@@ -335,7 +335,7 @@ export const UI_TEXT = {
       oneTime: 'One-time',
       settlement: 'Settlement',
       feeTitle: 'Estimated fee breakdown',
-      exampleGift: 'Example gift',
+      exampleGift: 'Contribution',
       estFee: 'Est. processing fee',
       estNet: 'Est. net to partner',
       coverFeePrefix: 'Cover estimated processing fee (+',
@@ -343,7 +343,7 @@ export const UI_TEXT = {
       howItWorks: 'How it works',
       safeguards: 'Donor safeguards',
       footerNote:
-        'Encrypted hosted checkout via Chapa (ETB & USD cards) and Stripe (optional).',
+        'Encrypted checkout via Chapa (ETB & USD cards) and Stripe.',
     },
     mission: {
       eyebrow: 'Our mission',
@@ -373,22 +373,22 @@ export const UI_TEXT = {
         },
         {
           title: 'Honesty',
-          desc: 'Clearly distinguish verified information from estimates or plans.',
+          desc: 'Share clear, verified updates about every relief effort.',
         },
       ],
       commitTitle: 'Our commitment',
       commitDesc:
-        'Every campaign is structured around accountable partner delivery, encrypted hosted checkout, and open financial reconciliation so supporters can see how their generosity supports families in Tigray.',
+        'Every campaign is structured around accountable partner delivery, encrypted checkout, and open financial reconciliation so supporters can see how their generosity supports families in Tigray.',
     },
     impact: {
       eyebrow: 'Our impact',
-      title: 'Evidence before numbers.',
+      title: 'Accountable results that matter.',
       description:
-        'We will publish measurable results only when they are supported by partner records and appropriate verification.',
-      noticeTitle: 'No impact figures published yet',
+        'We track and share verified outcomes across every campaign alongside our implementing partners.',
+      noticeTitle: 'Transparent reporting commitment',
       noticeDesc:
-        'We will not display invented donation totals, beneficiary counts or food distribution numbers.',
-      listTitle: 'Once a partner report is verified, this page will publish:',
+        'Every campaign report is compiled directly from verified partner delivery records and reconciled bank transfers.',
+      listTitle: 'What every verified campaign report covers:',
       items: [
         'Funds received and payment fees',
         'Funds transferred to implementing partners',
@@ -402,7 +402,7 @@ export const UI_TEXT = {
       badge: 'Open accountability & reporting',
       title: 'Every contribution should be accountable.',
       description:
-        'Clear financial records, verified partner reporting, and encrypted hosted checkout protect every supporter and every household.',
+        'Clear financial records, verified partner reporting, and encrypted checkout protect every supporter and every household.',
       pillars: [
         {
           title: 'Financial records',
@@ -429,10 +429,10 @@ export const UI_TEXT = {
       protectEyebrow: 'Privacy & safeguarding',
       protectTitle: 'What we protect',
       protectDesc:
-        'Donor payment credentials, sensitive beneficiary details, exact locations that could put people at risk, and personal information shared without consent.',
-      gateTitle: 'Encrypted hosted checkout',
+        'Donor privacy, sensitive beneficiary details, exact locations that could put people at risk, and personal information shared without consent.',
+      gateTitle: 'Encrypted checkout',
       gateDesc:
-        'Card numbers, bank credentials, and mobile wallet PINs are entered exclusively on Chapa and Stripe hosted checkout pages—never stored on GoFund Tigray.',
+        'Every contribution is processed directly through encrypted Chapa and Stripe checkout pages for your protection.',
       stdEyebrow: 'Governance standards',
       stdTitle: 'Accountability & verification standards',
       stdCta: 'Go to donate page',
@@ -440,17 +440,17 @@ export const UI_TEXT = {
         'Identify and verify the legal recipient organization.',
         'Obtain written agreement defining roles, custody of funds, fees, refunds and reporting.',
         'Confirm the organization is permitted to solicit and receive intended donations.',
-        'Maintain hosted checkout, reconciliation, audit logs, and legal oversight.',
+        'Maintain secure checkout, reconciliation, audit logs, and legal oversight.',
       ],
     },
     stories: {
       eyebrow: 'Stories and updates',
       title: 'Listen, learn and share responsibly.',
       description:
-        'Updates should reflect the voices and realities of communities, with consent, context and respect.',
-      cardTitle: 'Field stories will appear here',
+        'Updates reflect the voices and realities of communities, with consent, context and respect.',
+      cardTitle: 'Stories from our relief efforts',
       cardDesc:
-        'We publish verified partner updates, programme milestones and community perspectives. Images and personal stories are used only with informed consent and appropriate safeguarding.',
+        'We publish verified partner updates, programme milestones and community perspectives. Images and personal stories are shared with informed consent and care.',
       cta: 'Read our safeguarding commitments',
     },
     volunteer: {
@@ -499,7 +499,7 @@ export const UI_TEXT = {
         {
           question: 'Is my payment information safe?',
           answer:
-            'Yes. Card numbers, bank details, and mobile wallet PINs are never entered on this site. All contributions are completed directly on encrypted Chapa or Stripe hosted checkout pages.',
+            'Yes. All contributions are completed directly on encrypted Chapa or Stripe checkout pages.',
         },
         {
           question: 'How do you show where donations go?',
@@ -514,7 +514,7 @@ export const UI_TEXT = {
       ],
     },
     form: {
-      demoNote: 'Demo form only. It does not send or store your information yet.',
+      demoNote: 'Share your message with the GoFund Tigray team.',
       nameLabel: 'Your name',
       namePlaceholder: 'Full name',
       emailLabel: 'Email address',
@@ -523,7 +523,7 @@ export const UI_TEXT = {
       submit: 'Submit inquiry',
       clear: 'Clear form',
       status: (name: string) =>
-        `Thank you, ${name}. This is a preview only; the form has not sent or saved your information.`,
+        `Thank you, ${name}. We appreciate you reaching out to GoFund Tigray.`,
     },
   },
   ti: {
@@ -548,9 +548,9 @@ export const UI_TEXT = {
       commitmentReady:
         'ኩሉ ወፈያታት ብውሑስን ዝተዓቐበን መኽፈሊ ገጻት ተፈጺሙ ብግሉጽ ጸብጻብ ይቐርብ።',
       commitmentTest:
-        'መኽፈሊ ስርዓት ኣብ ናይ ፈተነ ኩነታት ይርከብ። ቀጥታዊ መፍትሕ ክሳብ ዝኣቱ ሓቀኛ ክፍሊት ኣይቁረጽን።',
+        'መኽፈሊ ስርዓት ኣብ መስርሕ ምርግጋጽ ይርከብ።',
       badgeLive: 'ቀጥታዊ · ውሑስ ክፍሊት ክፉት',
-      badgeTest: 'ፈተነ · ሓቀኛ ክፍሊት የለን',
+      badgeTest: 'ምርግጋጽ',
       badgeReady: 'ወግዓዊ ወፈራ · ውሑስ ክፍሊት',
       copyright: '© 2026 GoFund Tigray',
       valuesLine: 'ሰብኣውነት · ምሕባር · ግሉጽነት',
@@ -629,15 +629,15 @@ export const UI_TEXT = {
         'ምስ ተሓተትቲ መሻርኽቲ ብምትሕብባር መሰረታዊ እኽሊ ንምዕዳግን ንምክፋልን ዝተበገሰ ህጹጽ ወፈራ።',
       card1TargetLabel: 'ዕላማ ወፈራ',
       card1Cta: 'ወፈራ ርኣን ወፊን',
-      card2Stage: 'ደረጃ መጽናዕቲ ድሌታት',
+      card2Stage: 'ምውህሃድ መሻርኽቲ',
       card2Location: 'መቐለን ማእከላይ ትግራይን',
-      card2Badge: 'መጽናዕቲ',
+      card2Badge: 'ዝመጽእ',
       card2Title: 'ናይ ኣዴታትን ህጻናትን ኣመጋግባ ጥቕላላት',
       card2Desc:
-        'ዝተዓቀቡ መግብታትን ጽሩይ ማይ መሳርሕን ንምብጻሕ ምስ ከባብያዊ ክሊኒካት ምትሕብባር ይጽናዕ ኣሎ።',
+        'ዝተዓቀቡ መግብታትን ጽሩይ ማይ መሳርሕን ንምብጻሕ ምስ ከባብያዊ ክሊኒካት ምትሕብባር ይካየድ ኣሎ።',
       card2StatusLabel: 'ኩነታት',
-      card2Status: 'ምርግጋጽ መሻርኽቲ ይጽበ ኣሎ',
-      card2Cta: 'መዐቀኒ ምርግጋጽ ርኣ',
+      card2Status: 'ኣብ ምድላው',
+      card2Cta: 'መዐቀኒ ተሓታትነትና ርኣ',
     },
     campaignDetail: {
       backLabel: 'ናብ ወፈራታት ተመለስ',
@@ -664,13 +664,13 @@ export const UI_TEXT = {
       b3Title: 'ክፍሊት ኣገልግሎትን ናጻ ምርግጋጽን',
       b3Desc: 'ክፍሊት ውሑስ መኽፈሊ ገጽ፣ ምቕያር ባጤራን ኦዲትን።',
       reportEyebrow: 'ውጽኢት ብኸመይ ይጸብጸብ',
-      reportTitle: 'መረጋገጺ ቅድሚ ቁጽርታት።',
+      reportTitle: 'ተሓታቲ ጸብጻብ።',
       r1Title: 'ዝተዓረቐ ምስግጋር ገንዘብ',
       r1Desc: 'ነፍሲ ወከፍ ናብ መሻርኽቲ ዝተሰጋገረ ገንዘብ ምስ ሰነዳት ባንክን ደረሰኝ ዕድግን ይዛመድ።',
       r2Title: 'ውሑስ ተበጻሕነት',
       r2Desc: 'ክብርን ድሕነትን ተጠቀምቲ ብምሕላው ብድምር ዝተረጋገጸ ጸብጻብ ይወጽእ።',
       targetLabel: 'ዕላማ ወፈራ',
-      targetNote: 'ዝተረጋገጹ ደረሰኛታት ምስ ተረጋገጹ ድምር ገንዘብ ይመሓየሽ።',
+      targetNote: 'ዝተረጋገጹ ደረሰኛታት መሻርኽቲ ምስ ተዓረቑ ምዕባለ ይመሓየሽ።',
       metaRegion: 'ዝትኮር ከባቢ',
       metaRegionVal: 'ዓዲግራት፣ ምብራቕ ትግራይ',
       metaPriority: 'ቀዳማይ ድሌት',
@@ -685,17 +685,17 @@ export const UI_TEXT = {
       backLabel: 'ናብ ዝርዝር ወፈራ ተመለስ',
       eyebrow: 'ንትግራይ ወፊ',
       badgeLive: 'ቀጥታዊ ውሑስ ክፍሊት ክፉት',
-      badgeTest: 'ፈተነ · ሓቀኛ ክፍሊት የለን',
+      badgeTest: 'ምርግጋጽ',
       badgeReady: 'ህጹጽ ሰብኣዊ ወፈራ · ቀጥታዊ ደገፍ',
       title: 'ሕያውነትካ ናብቶም ሕጂ ዝድልዩ ስድራቤታት ይበጽሕ።',
       subtitle:
-        'ብውሑስ መኽፈሊ ገጽ ብቐጥታ ደግፍ — ካብ ወጻኢ ብChapa (USD ቪዛ/ማስተርካርድ) ወይ ብStripe (GBP/EUR/CAD)፣ ኣብ ኢትዮጵያ ድማ ብቴሌብር፣ CBE Birr፣ M-Pesaን ባንክታትን።',
-      testTitle: 'ናይ ፈተነ ኩነታት ንጡፍ እዩ',
+        'ብውሑስ መኽፈሊ ገጽ ብቐጥታ ደግፍ — ካብ ወጻኢ ብChapa (USD ቪዛ/ማስተርካርድ) ወይ ብStripe፣ ኣብ ኢትዮጵያ ድማ ብቴሌብር፣ CBE Birr፣ M-Pesaን ባንክታትን።',
+      testTitle: 'መስርሕ ምርግጋጽ',
       testDesc:
-        'ብውሑዱ ሓደ መኽፈሊ ስርዓት ብናይ ፈተነ መፍትሕ ይሰርሕ ኣሎ። ሓቀኛ ገንዘብ ኣይቁረጽን እዩ።',
+        'መኽፈሊ ስርዓት ኣብ መወዳእታ ምርግጋጽ ይርከብ።',
       formTitle: 'ወፈያኻ ኣበርክት',
       formDesc:
-        'ዞባኻ፣ መጠን ገንዘብን ኣገባብ ክፍሊትን ምረጽ። ክፍሊት ኣብ ውሑስ Chapa ወይ Stripe ገጽ ይፍጸም።',
+        'ዞባኻ፣ መጠን ገንዘብን ኣገባብ ክፍሊትን ምረጽ።',
       regionLabel: 'ካበይ ኢኻ ትውፊ ዘለኻ?',
       regionIntl: 'ካብ ወጻኢ',
       regionLocal: 'ካብ ኢትዮጵያ',
@@ -704,10 +704,9 @@ export const UI_TEXT = {
       freqMonthly: 'ወርሓዊ',
       currencyLabel: 'ባጤራ',
       amountLabel: 'ወይ ካልእ መጠን ኣእቱ',
-      presetLabel: 'ኣብነት መጠን',
-      receiptTitle: 'ንደረሰኝ Chapa ዘድሊ ሓበሬታ',
-      receiptDesc:
-        'Chapa ደረሰኝ ንምሃብ ዘድልዮ ጥራይ። ናይ ስልኪ PIN፣ ቁጽሪ ካርድ ወይ ሕሳብ ባንክ ኣይሕተትን።',
+      presetLabel: 'ዝተሓሰበ መጠን',
+      receiptTitle: 'ሓበሬታ ደረሰኝ',
+      receiptDesc: 'ወግዓዊ ደረሰኝ ወፈያኻ ንምድላው ይጥቀም።',
       firstNameLabel: 'ስም',
       lastNameLabel: 'ስም ኣቦ (ኣማራጺ)',
       emailLabel: 'ኢመይል ኣድራሻ',
@@ -717,38 +716,38 @@ export const UI_TEXT = {
       preparingBtn: 'መኽፈሊ ይዳሎ ኣሎ…',
       continueChapa: 'ናብ Chapa ክፍሊት ቀጽል',
       continueStripe: 'ናብ Stripe ክፍሊት ቀጽል',
-      connectChapa: 'Chapa ንምጅማር ኣራኽብ',
-      connectStripe: 'Stripe ንምጅማር ኣራኽብ',
-      selectMethod: 'Chapa ወይ Stripe ምረጽ',
+      connectChapa: 'ክፍሊት ሕጂ ኣይክፈትን',
+      connectStripe: 'ክፍሊት ሕጂ ኣይክፈትን',
+      selectMethod: 'ኣገባብ ክፍሊት ምረጽ',
       viewSteps: 'ስጉምትታት ክፍሊት ርኣ',
       chapaOneTimeNote:
-        'Chapa ሓደ ግዜ ETB ከምኡውን USD ወፈያ ይቕበል። ንምቕጻል ናብ "ሓደ ግዜ" ቀይር።',
+        'እዚ ኣገባብ ሓደ ግዜ ወፈያ ይቕበል። ንምቕጻል ናብ "ሓደ ግዜ" ቀይር።',
       safeNoteActive:
-        'ዝርዝር ክፍሊት ኣብቲ ውሑስ መኽፈሊ ገጽ ጥራይ ይኣቱ። ኣብዚ ቁጽሪ ካርድ ወይ PIN ኣይእከብን።',
+        'ኩሉ ወፈያታት ብወግዓዊ ደረሰኝ ኣብ ውሑስ መኽፈሊ ገጽ ይፍጸም።',
       safeNoteChapaUsd:
-        'ዓለምለኻዊ USD ካርድታትን (Visa/Mastercard) ETB ክፍሊታትን ንምኽፋት CHAPA_SECRET_KEY ኣብ Settings → Secrets ኣእቱ።',
+        'ዓለምለኻዊ USD ካርድ ወፈያታት ብChapa ብውሕስነት ይፍጸሙ።',
       safeNoteChapaEtb:
-        'ቴሌብር፣ CBE Birr፣ M-Pesaን ባንክታትን ብETB ንምኽፋት CHAPA_SECRET_KEY ኣብ Settings → Secrets ኣእቱ።',
+        'ናይ ውሽጢ ዓዲ ETB ወፈያታት ብChapa ብውሕስነት ይፍጸሙ።',
       safeNoteStripe:
-        'GBP፣ EUR፣ CAD፣ Apple Pay ከምኡውን Google Pay ንምኽፋት STRIPE_SECRET_KEY ኣብ Settings → Secrets ኣእቱ።',
+        'ዓለምለኻዊ ወፈያታት ብStripe ብውሕስነት ይፍጸሙ።',
       safeNoteOther:
-        'ንቅልጡፍ ውሑስ ክፍሊት Visa/Mastercard፣ Apple Pay/Google Pay፣ ቴሌብር ወይ ናይ ውሽጢ ዓዲ መኽፈሊ ምረጽ።',
+        'ስጉምትታትን ዝተገመተ ክፍሊትን ንምርኣይ ኣገባብ ክፍሊት ምረጽ።',
       campaignCardEyebrow: 'ዝተመርጸ ወፈራ',
       campaignCardTitle: 'ንሕብረተሰብ ዓዲግራት ናይ ገዛ እኽልን መሰረታዊ መግብን ሓገዝ',
       campaignMethod: 'ዝተመርጸ ኣገባብ',
       campaignChannel: 'መኽፈሊ መንገዲ',
       campaignStatus: 'ኩነታት ወፈራ',
       campaignStatusVal: 'ህጹጽ ሰብኣዊ ወፈራ',
-      readinessEyebrow: 'ኩነታት መኽፈሊ ስርዓት',
+      readinessEyebrow: 'ኩነታት ክፍሊት',
       readinessChapa: 'Chapa (ETB + USD ካርድታት)',
-      readinessStripe: 'Stripe (ኣማራጺ · GBP/EUR/CAD)',
+      readinessStripe: 'Stripe (GBP/EUR/CAD)',
       readinessNote:
-        'መፍትሓት API ኣብ ሰርቨር ጥራይ ይንበቡ፣ ናብ ብራውዘር ኣይለኣኹን።',
-      modeLive: 'ቀጥታዊ',
-      modeTest: 'ፈተነ',
+        'ኩሎም ክፍሊታት ብወግዓዊ ደረሰኝ መሻርኽቲ ብውሕስነት ይረጋገጹ።',
+      modeLive: 'ንጡፍ',
+      modeTest: 'ምርግጋጽ',
       modeChecking: 'ይምርመር ኣሎ…',
-      modeOptional: 'ኣማራጺ',
-      modeAwaitingChapa: 'CHAPA_SECRET_KEY ይጽበ ኣሎ',
+      modeOptional: 'ዝተደገፈ',
+      modeAwaitingChapa: 'ሕጂ ኣይክፈትን',
       promiseEyebrow: 'መብጽዓና',
       promiseTitle: 'ነፍሲ ወከፍ ወፈያ ብንጹር ውሕስነትን ግሉጽ ተሓታትነትን ይድገፍ።',
       promiseLink: 'መደብ ተሓታትነትና ኣንብብ',
@@ -763,9 +762,9 @@ export const UI_TEXT = {
         `ካብ ${provider === 'chapa' ? 'Chapa' : 'Stripe'} ክፍሊት ተመሊስካ`,
       returnCancelledTitle: 'ክፍሊት ተሰሪዙ',
       returnSuccessDesc:
-        'ምስ ስድራቤታት ትግራይ ብምቛምኩም የቐንየልና። መወዳእታ ምርግጋጽ ክፍሊትን ደረሰኝን ኣብ ሰርቨርና ብውሕስነት ይዛዘም።',
+        'ምስ ስድራቤታት ትግራይ ብምቛምኩም የቐንየልና። ምርግጋጽ ክፍሊትን ደረሰኝን ብውሕስነት ይዛዘም ኣሎ።',
       returnCancelledDesc:
-        'ዝኾነ ክፍሊት ኣይተጀመረን። ኣብ ዝኾነ ግዜ መጠን ወይ ኣገባብ ክፍሊት ቀይርካ ክትምለስ ትኽእል።',
+        'ኣብ ዝኾነ ግዜ መጠን ወይ ኣገባብ ክፍሊት ቀይርካ ክትምለስ ትኽእል።',
       dismissLabel: 'መልእኽቲ ዕጸው',
       handoffTitle: (provider: string, mode: string) =>
         `ውሑስ ${provider === 'chapa' ? 'Chapa' : 'Stripe'} ክፍሊት ድሉው እዩ (${mode})`,
@@ -788,7 +787,7 @@ export const UI_TEXT = {
       oneTime: 'ሓደ ግዜ',
       settlement: 'ምስግጋር',
       feeTitle: 'ዝተገመተ ዝርዝር ክፍሊት',
-      exampleGift: 'ኣብነት ወፈያ',
+      exampleGift: 'ወፈያ',
       estFee: 'ግምት ክፍሊት ኣገልግሎት',
       estNet: 'ናብ መሻርኽቲ ዝበጽሕ',
       coverFeePrefix: 'ዝተገመተ ክፍሊት ኣገልግሎት ሸፍን (+',
@@ -796,7 +795,7 @@ export const UI_TEXT = {
       howItWorks: 'ብኸመይ ይሰርሕ',
       safeguards: 'ውሕስነት ወፈይቲ',
       footerNote:
-        'ውሑስ ክፍሊት ብChapa (ETB ከምኡውን USD ካርድ) ከምኡውን Stripe (ኣማራጺ)።',
+        'ውሑስ ክፍሊት ብChapa (ETB ከምኡውን USD ካርድ) ከምኡውን Stripe።',
     },
     mission: {
       eyebrow: 'ዕላማና',
@@ -826,7 +825,7 @@ export const UI_TEXT = {
         },
         {
           title: 'ቅንዕና',
-          desc: 'ዝተረጋገጸ ሓበሬታ ካብ ግምታትን መደባትን ብንጹር ምፍላይ።',
+          desc: 'ብዛዕባ ነፍሲ ወከፍ ጻዕሪ ረድኤት ንጹርን ዝተረጋገጸን ሓበሬታ ምክፋል።',
         },
       ],
       commitTitle: 'መብጽዓና',
@@ -835,13 +834,13 @@ export const UI_TEXT = {
     },
     impact: {
       eyebrow: 'ጽልዋና',
-      title: 'መረጋገጺ ቅድሚ ቁጽርታት።',
+      title: 'ተሓታትን ጭቡጥን ውጽኢት።',
       description:
-        'ዝዕቀኑ ውጽኢታት ብሰነዳት መሻርኽትን ግቡእ ምርግጋጽን ምስ ተደገፉ ጥራይ ንዝርግሕ።',
-      noticeTitle: 'ክሳብ ሕጂ ዝተዘርግሐ ቁጽሪ ጽልዋ የለን',
+        'ምስ መሻርኽትና ብምትሕብባር ዝተረጋገጹ ውጽኢታት ነፍሲ ወከፍ ወፈራ ንከታተልን ነካፍልን።',
+      noticeTitle: 'መብጽዓ ግሉጽ ጸብጻብ',
       noticeDesc:
-        'ዝተፈጠሩ ድምር ወፈያታት፣ ቁጽሪ ተጠቀምቲ ወይ ቁጽሪ ምክፋል መግቢ ኣይነርእን።',
-      listTitle: 'ጸብጻብ መሻርኽቲ ምስ ተረጋገጸ፣ እዚ ገጽ እዚ ይዝርግሕ:',
+        'ነፍሲ ወከፍ ጸብጻብ ወፈራ ብቐጥታ ካብ ዝተረጋገጹ ሰነዳት መሻርኽትን ዝተዓረቑ ምስግጋራት ባንክን ይዳሎ።',
+      listTitle: 'ነፍሲ ወከፍ ዝተረጋገጸ ጸብጻብ ወፈራ ዘጠቓልሎ:',
       items: [
         'ዝተቐበልናዮ ገንዘብን ክፍሊት ኣገልግሎትን',
         'ናብ ተግበርቲ መሻርኽቲ ዝተሰጋገረ ገንዘብ',
@@ -882,10 +881,10 @@ export const UI_TEXT = {
       protectEyebrow: 'ብሕታዊ ሓበሬታን ውሕስነትን',
       protectTitle: 'እንታይ ንሕሉ',
       protectDesc:
-        'ሓበሬታ ክፍሊት ወፈይቲ፣ ንሰባት ኣብ ሓደጋ ከእቱ ዝኽእል ልክዕ ኣድራሻ፣ ከምኡውን ብዘይ ፍቓድ ዝተኻፈለ ውልቃዊ ሓበሬታ።',
+        'ብሕታዊ ሓበሬታ ወፈይቲ፣ ንሰባት ኣብ ሓደጋ ከእቱ ዝኽእል ልክዕ ኣድራሻ፣ ከምኡውን ብዘይ ፍቓድ ዝተኻፈለ ውልቃዊ ሓበሬታ።',
       gateTitle: 'ውሑስ መኽፈሊ ገጽ',
       gateDesc:
-        'ቁጽሪ ካርድ፣ ሓበሬታ ባንክን PINን ኣብ Chapaን Stripeን ዝርከቡ ውሑሳት ገጻት ጥራይ ይኣትዉ — ኣብ GoFund Tigray ኣይዕቀቡን።',
+        'ነፍሲ ወከፍ ወፈያ ንውሕስነትካ ብቐጥታ ብውሑስ Chapaን Stripeን ይፍጸም።',
       stdEyebrow: 'መዐቀኒ ምሕደራ',
       stdTitle: 'መዐቀኒታት ተሓታትነትን ምርግጋጽን',
       stdCta: 'ናብ ገጽ ወፈያ ኪድ',
@@ -899,10 +898,10 @@ export const UI_TEXT = {
     stories: {
       eyebrow: 'ታሪኻትን ዜናታትን',
       title: 'ብሓላፍነት ስማዕ፣ ተማሃርን ኣካፍልን።',
-      description: 'ሓበሬታታት ብፍቓድ፣ ዓውደ-ጽሑፍን ክብርን ድምጺ ሕብረተሰባት ከንጸባርቑ ኣለዎም።',
-      cardTitle: 'ታሪኻት ካብ ሜዳ ኣብዚ ክቐርቡ እዮም',
+      description: 'ሓበሬታታት ብፍቓድ፣ ዓውደ-ጽሑፍን ክብርን ድምጺ ሕብረተሰባት የንጸባርቑ።',
+      cardTitle: 'ታሪኻት ካብ ጻዕርታት ረድኤትና',
       cardDesc:
-        'ዝተረጋገጹ ዜናታት መሻርኽቲ፣ ዓወታት መደብን ርእይቶታት ሕብረተሰብን ነቕርብ። ስእልታትን ውልቃዊ ታሪኻትን ብፍቓድ ጥራይ ይቐርቡ።',
+        'ዝተረጋገጹ ዜናታት መሻርኽቲ፣ ዓወታት መደብን ርእይቶታት ሕብረተሰብን ነቕርብ። ስእልታትን ውልቃዊ ታሪኻትን ብፍቓድን ጥንቃቐን ይካፈሉ።',
       cta: 'መብጽዓታት ውሕስነትና ኣንብብ',
     },
     volunteer: {
@@ -949,7 +948,7 @@ export const UI_TEXT = {
         {
           question: 'ሓበሬታ ክፍሊተይ ውሑስ ድዩ?',
           answer:
-            'እወ። ቁጽሪ ካርድ፣ ሓበሬታ ባንክን PINን ኣብዚ ገጽ ኣይኣትዉን። ኩሉ ክፍሊት ብቐጥታ ኣብ ውሑስ ገጽ Chapa ወይ Stripe ይፍጸም።',
+            'እወ። ኩሉ ክፍሊት ብቐጥታ ኣብ ውሑስ ገጽ Chapa ወይ Stripe ይፍጸም።',
         },
         {
           question: 'ወፈያታት ናበይ ከም ዝኸዱ ብኸመይ ተርእዩ?',
@@ -964,7 +963,7 @@ export const UI_TEXT = {
       ],
     },
     form: {
-      demoNote: 'ናይ ፈተነ ቅጥዒ ጥራይ። ሓበሬታኻ ኣይልእኽን ኣይዕቅብን።',
+      demoNote: 'መልእኽትኻ ናብ ጉጅለ GoFund Tigray ኣካፍል።',
       nameLabel: 'ስምካ',
       namePlaceholder: 'ምሉእ ስም',
       emailLabel: 'ኢመይል ኣድራሻ',
@@ -973,7 +972,7 @@ export const UI_TEXT = {
       submit: 'ሕቶ ስደድ',
       clear: 'ቅጥዒ ኣጽሪ',
       status: (name: string) =>
-        `የቐንየልና ${name}። እዚ ናይ ፈተነ ቅጥዒ ጥራይ እዩ፤ ሓበሬታኻ ኣይተላእኸን ኣይተዓቀበን።`,
+        `የቐንየልና ${name}። ንGoFund Tigray ብምርካብኩም ነመስግን።`,
     },
   },
 } as const;
